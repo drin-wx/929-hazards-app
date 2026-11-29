@@ -13,12 +13,12 @@
       "barangay": "Dita",
       "city": "City of Santa Rosa",
       "lat": 14.2790441,
-      "lng": 121.1108757,
-      "alarmLevel": "For Verification",
+      "lng": 121.1098873,
+      "alarmLevel": "Negative",
       "date": "2026-11-30",
-      "time": "05:23",
-      "status": "Active",
-      "details": "Barangay dita is onngoing to verification in the area."
+      "time": "05:32",
+      "status": "Closed",
+      "details": "False Alarm."
     }
   ]
 }
