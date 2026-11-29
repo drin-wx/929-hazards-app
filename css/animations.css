@@ -1,0 +1,44 @@
+/* 929 Hazard — lightweight motion (opacity and transforms). Switched off by the
+   "Animate map movement and panels" setting and by the system reduced-motion preference. */
+
+@keyframes hz-fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes hz-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hz-spin { to { transform: rotate(360deg); } }
+@keyframes hz-pulse { 0% { box-shadow: 0 0 0 0 rgba(238, 28, 20, .75); } 100% { box-shadow: 0 0 0 10px rgba(238, 28, 20, 0); } }
+@keyframes hz-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes hz-shimmer { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes hz-flash { from { background-color: rgba(238, 28, 20, .16); } to { background-color: transparent; } }
+@keyframes hz-slide-left { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes hz-slide-up { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.panel__body.fade-in { animation: hz-fade-up .26s ease both; }
+.panel__body.flash { animation: hz-flash 1.1s ease; }
+.detail { animation: hz-fade-up .24s ease both; }
+.drawer { animation: hz-slide-left .26s ease both; }
+html[data-mode="mobile"] .drawer { animation-name: hz-slide-up; }
+.scrim, .notifs, .notice { animation: hz-fade .2s ease both; }
+.toast { animation: hz-slide-left .24s ease both; }
+.toast.is-out { opacity: 0; transform: translateX(30px); transition: opacity .2s, transform .2s; }
+
+.mk { animation: hz-fade .3s ease both; }
+.leaflet-overlay-pane path, .hz-shape { animation: hz-fade .35s ease both; }
+.hz-tile { transition: opacity .2s; }
+.mk--quake.is-recent::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--mag); border-radius: 50%; animation: hz-ring 1.8s ease-out infinite; pointer-events: none; }
+.card--alert.is-live.tone-bad .code { animation: hz-pulse 1.6s ease-out infinite; }
+.notice--alert i { animation: hz-pulse 1.6s ease-out infinite; }
+
+.spin { display: inline-block; width: 10px; height: 10px; border: 2px solid var(--line-2); border-top-color: var(--red); border-radius: 50%; animation: hz-spin .8s linear infinite; }
+.is-spinning .ico { animation: hz-spin .8s linear infinite; }
+.skeleton { animation: hz-shimmer 1.2s ease-in-out infinite; }
+.splash { transition: opacity .35s ease, visibility .35s; }
+.splash img { animation: hz-fade-up .5s ease both; }
+.splash.is-error { opacity: 1; visibility: visible; }
+
+html[data-mode="mobile"] .panel { transition: height .28s cubic-bezier(.22, .8, .3, 1); }
+html[data-mode="mobile"] .mapfoot { transition: bottom .28s cubic-bezier(.22, .8, .3, 1); }
+.stage.is-sizing .panel, .stage.is-sizing .mapfoot { transition: none !important; }
+
+.no-anim *, .no-anim *::before, .no-anim *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

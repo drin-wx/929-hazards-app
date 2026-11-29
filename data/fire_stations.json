@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "demo": true,
+    "notice": "DEMONSTRATION DATA — fictitious sample entries. Replace with verified information before operational use.",
+    "updated": "2026-11-27T01:30:00+08:00"
+  },
+  "items": [
+    {
+      "id": "DEMO-ST-01",
+      "name": "Sample Fire Station Alpha",
+      "type": "Fire Station",
+      "lat": 14.320775,
+      "lng": 121.106155,
+      "barangay": "Tagapo",
+      "city": "City of Santa Rosa",
+      "address": "Sample address, Barangay Tagapo, City of Santa Rosa",
+      "contact": "0900-000-0000 (placeholder)",
+      "status": "Operational",
+      "units": [
+        "Engine (sample)",
+        "Rescue unit (sample)"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    },
+    {
+      "id": "DEMO-ST-02",
+      "name": "Sample Fire Station Bravo",
+      "type": "Fire Station",
+      "lat": 14.335531,
+      "lng": 121.094637,
+      "barangay": "San Antonio",
+      "city": "City of Biñan",
+      "address": "Sample address, Barangay San Antonio, City of Biñan",
+      "contact": "0900-000-0000 (placeholder)",
+      "status": "Operational",
+      "units": [
+        "Engine (sample)"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    },
+    {
+      "id": "DEMO-ST-03",
+      "name": "Sample Fire Sub-Station Charlie",
+      "type": "Sub-Station",
+      "lat": 14.216361,
+      "lng": 121.148603,
+      "barangay": "Parian",
+      "city": "City of Calamba",
+      "address": "Sample address, Barangay Parian, City of Calamba",
+      "contact": "0900-000-0000 (placeholder)",
+      "status": "Operational",
+      "units": [
+        "Tanker (sample)"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    },
+    {
+      "id": "DEMO-ST-04",
+      "name": "Sample Volunteer Brigade Delta",
+      "type": "Volunteer Brigade",
+      "lat": 14.246525,
+      "lng": 121.135007,
+      "barangay": "Pulo",
+      "city": "Cabuyao City",
+      "address": "Sample address, Barangay Pulo, Cabuyao City",
+      "contact": "0900-000-0000 (placeholder)",
+      "status": "Standby",
+      "units": [
+        "Penetrator (sample)"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    },
+    {
+      "id": "DEMO-ST-05",
+      "name": "Sample Command Post Echo",
+      "type": "Command Post",
+      "lat": 14.363335,
+      "lng": 121.044795,
+      "barangay": "San Antonio",
+      "city": "City of San Pedro",
+      "address": "Sample address, Barangay San Antonio, City of San Pedro",
+      "contact": "0900-000-0000 (placeholder)",
+      "status": "Standby",
+      "units": [
+        "Radio base (sample)"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    }
+  ]
+}

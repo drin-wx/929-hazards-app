@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "demo": true,
+    "notice": "DEMONSTRATION DATA — fictitious sample entries. Replace with verified information before operational use.",
+    "updated": "2026-11-27T01:30:00+08:00"
+  },
+  "items": [
+    {
+      "id": "DEMO-HZ-001",
+      "name": "Dense Residential Cluster (SAMPLE)",
+      "level": "very-high",
+      "barangay": "Balibago",
+      "city": "City of Santa Rosa",
+      "description": "Sample description: Closely spaced light-material houses and narrow access roads.",
+      "status": "Under monitoring",
+      "updated": "2026-11-20",
+      "remarks": "Illustrative polygon only. Not a surveyed hazard area.",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.099115,
+              14.284409
+            ],
+            [
+              121.099184,
+              14.288176
+            ],
+            [
+              121.094591,
+              14.288689
+            ],
+            [
+              121.090285,
+              14.28794
+            ],
+            [
+              121.090415,
+              14.284409
+            ],
+            [
+              121.090572,
+              14.281113
+            ],
+            [
+              121.094591,
+              14.280319
+            ],
+            [
+              121.098692,
+              14.281046
+            ],
+            [
+              121.099115,
+              14.284409
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "DEMO-HZ-002",
+      "name": "Market and Commercial Strip (SAMPLE)",
+      "level": "high",
+      "barangay": "Canlalay",
+      "city": "City of Biñan",
+      "description": "Sample description: Mixed commercial occupancy with high foot traffic and stored combustibles.",
+      "status": "Under monitoring",
+      "updated": "2026-11-20",
+      "remarks": "Illustrative polygon only. Not a surveyed hazard area.",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.079776,
+              14.342965
+            ],
+            [
+              121.077261,
+              14.345679
+            ],
+            [
+              121.073952,
+              14.347442
+            ],
+            [
+              121.071305,
+              14.345136
+            ],
+            [
+              121.068856,
+              14.342965
+            ],
+            [
+              121.07079,
+              14.340372
+            ],
+            [
+              121.073952,
+              14.338701
+            ],
+            [
+              121.07682,
+              14.340613
+            ],
+            [
+              121.079776,
+              14.342965
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "DEMO-HZ-003",
+      "name": "Warehouse Corridor (SAMPLE)",
+      "level": "moderate",
+      "barangay": "Pulo",
+      "city": "Cabuyao City",
+      "description": "Sample description: Storage facilities with periodic handling of flammable materials.",
+      "status": "For inspection",
+      "updated": "2026-11-20",
+      "remarks": "Illustrative polygon only. Not a surveyed hazard area.",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.137807,
+              14.244325
+            ],
+            [
+              121.136704,
+              14.248587
+            ],
+            [
+              121.131507,
+              14.248458
+            ],
+            [
+              121.126656,
+              14.248303
+            ],
+            [
+              121.125487,
+              14.244325
+            ],
+            [
+              121.126557,
+              14.240266
+            ],
+            [
+              121.131507,
+              14.239848
+            ],
+            [
+              121.137051,
+              14.239779
+            ],
+            [
+              121.137807,
+              14.244325
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "DEMO-HZ-004",
+      "name": "Mixed-Use Block (SAMPLE)",
+      "level": "high",
+      "barangay": "Real",
+      "city": "City of Calamba",
+      "description": "Sample description: Residential units above small workshops; overhead wiring congestion.",
+      "status": "Under monitoring",
+      "updated": "2026-11-20",
+      "remarks": "Illustrative polygon only. Not a surveyed hazard area.",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.160692,
+              14.199329
+            ],
+            [
+              121.157176,
+              14.202043
+            ],
+            [
+              121.153867,
+              14.204552
+            ],
+            [
+              121.149914,
+              14.20257
+            ],
+            [
+              121.147367,
+              14.199329
+            ],
+            [
+              121.150282,
+              14.196389
+            ],
+            [
+              121.153867,
+              14.193359
+            ],
+            [
+              121.158004,
+              14.195937
+            ],
+            [
+              121.160692,
+              14.199329
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "DEMO-HZ-005",
+      "name": "Subdivision Interior Roads (SAMPLE)",
+      "level": "moderate",
+      "barangay": "Pacita 1",
+      "city": "City of San Pedro",
+      "description": "Sample description: Limited turning space for large apparatus.",
+      "status": "For inspection",
+      "updated": "2026-11-20",
+      "remarks": "Illustrative polygon only. Not a surveyed hazard area.",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.057996,
+              14.342666
+            ],
+            [
+              121.057872,
+              14.34528
+            ],
+            [
+              121.054684,
+              14.34591
+            ],
+            [
+              121.051431,
+              14.345333
+            ],
+            [
+              121.051096,
+              14.342666
+            ],
+            [
+              121.051041,
+              14.339679
+            ],
+            [
+              121.054684,
+              14.339271
+            ],
+            [
+              121.058099,
+              14.339865
+            ],
+            [
+              121.057996,
+              14.342666
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "DEMO-HZ-006",
+      "name": "Open Lot Grassland (SAMPLE)",
+      "level": "low",
+      "barangay": "Mamatid",
+      "city": "Cabuyao City",
+      "description": "Sample description: Seasonal grass fire exposure during dry months.",
+      "status": "Monitored seasonally",
+      "updated": "2026-11-20",
+      "remarks": "Illustrative polygon only. Not a surveyed hazard area.",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              121.160315,
+              14.23812
+            ],
+            [
+              121.157526,
+              14.24186
+            ],
+            [
+              121.152965,
+              14.24427
+            ],
+            [
+              121.148828,
+              14.241512
+            ],
+            [
+              121.144565,
+              14.23812
+            ],
+            [
+              121.148192,
+              14.234206
+            ],
+            [
+              121.152965,
+              14.231663
+            ],
+            [
+              121.156783,
+              14.234989
+            ],
+            [
+              121.160315,
+              14.23812
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

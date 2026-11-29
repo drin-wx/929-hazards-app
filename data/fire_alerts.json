@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "demo": true,
+    "notice": "DEMONSTRATION DATA — fictitious sample entries. Replace with verified information before operational use.",
+    "updated": "2026-11-27T01:30:00+08:00"
+  },
+  "items": [
+    {
+      "id": "DEMO-FA-0001",
+      "code": "1070",
+      "title": "Location Alarm — Residential Structure (SAMPLE)",
+      "location": "Sample Street, Barangay Balibago, City of Santa Rosa",
+      "barangay": "Balibago",
+      "city": "City of Santa Rosa",
+      "alarmLevel": "First Alarm",
+      "date": "2026-11-27",
+      "time": "00:52",
+      "status": "Active",
+      "details": "Sample entry: smoke reported from a two-storey residential structure. Demonstration only — no real incident."
+    },
+    {
+      "id": "DEMO-FA-0002",
+      "code": "1070",
+      "title": "Commercial Structure Fire (SAMPLE)",
+      "location": "Sample Commercial Strip, Barangay Canlalay, City of Biñan",
+      "barangay": "Canlalay",
+      "city": "City of Biñan",
+      "alarmLevel": "Second Alarm",
+      "date": "2026-11-26",
+      "time": "21:15",
+      "status": "Under Control",
+      "details": "Sample entry: fire contained to the ground floor. Demonstration only — no real incident."
+    },
+    {
+      "id": "DEMO-FA-0003",
+      "code": "1070",
+      "title": "Grass Fire Near Open Lot (SAMPLE)",
+      "location": "Sample Open Lot, Barangay Pulo, Cabuyao City",
+      "barangay": "Pulo",
+      "city": "Cabuyao City",
+      "alarmLevel": "First Alarm",
+      "date": "2026-11-26",
+      "time": "15:40",
+      "status": "Fire Out",
+      "details": "Sample entry: grass fire extinguished, no reported injuries. Demonstration only — no real incident."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "929 Hazard",
+  "short_name": "929 Hazard",
+  "description": "Emergency monitoring and geographic information by 929 Fire and Rescue Volunteer – Radio Communication Group Incorporated",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0c0e",
+  "theme_color": "#0c0c0e",
+  "icons": [
+    { "src": "assets/logo/logo-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/logo/logo-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

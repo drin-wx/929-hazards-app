@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "demo": true,
+    "notice": "DEMONSTRATION DATA — fictitious sample entries. Replace with verified information before operational use.",
+    "updated": "2026-11-27T01:30:00+08:00"
+  },
+  "items": [
+    {
+      "id": "DEMO-EC-01",
+      "name": "Sample Evacuation Center 1",
+      "lat": 14.287409,
+      "lng": 121.090391,
+      "barangay": "Balibago",
+      "city": "City of Santa Rosa",
+      "address": "Sample covered court, Barangay Balibago, City of Santa Rosa",
+      "contact": "0900-000-0000 (placeholder)",
+      "capacity": null,
+      "status": "Standby",
+      "facilities": [
+        "Sample facility list — to be verified"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    },
+    {
+      "id": "DEMO-EC-02",
+      "name": "Sample Evacuation Center 2",
+      "lat": 14.345965,
+      "lng": 121.069752,
+      "barangay": "Canlalay",
+      "city": "City of Biñan",
+      "address": "Sample covered court, Barangay Canlalay, City of Biñan",
+      "contact": "0900-000-0000 (placeholder)",
+      "capacity": null,
+      "status": "Open",
+      "facilities": [
+        "Sample facility list — to be verified"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    },
+    {
+      "id": "DEMO-EC-03",
+      "name": "Sample Evacuation Center 3",
+      "lat": 14.247325,
+      "lng": 121.127307,
+      "barangay": "Pulo",
+      "city": "Cabuyao City",
+      "address": "Sample covered court, Barangay Pulo, Cabuyao City",
+      "contact": "0900-000-0000 (placeholder)",
+      "capacity": null,
+      "status": "Standby",
+      "facilities": [
+        "Sample facility list — to be verified"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    },
+    {
+      "id": "DEMO-EC-04",
+      "name": "Sample Evacuation Center 4",
+      "lat": 14.202329,
+      "lng": 121.149667,
+      "barangay": "Real",
+      "city": "City of Calamba",
+      "address": "Sample covered court, Barangay Real, City of Calamba",
+      "contact": "0900-000-0000 (placeholder)",
+      "capacity": null,
+      "status": "Full",
+      "facilities": [
+        "Sample facility list — to be verified"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    },
+    {
+      "id": "DEMO-EC-05",
+      "name": "Sample Evacuation Center 5",
+      "lat": 14.345666,
+      "lng": 121.050484,
+      "barangay": "Pacita 1",
+      "city": "City of San Pedro",
+      "address": "Sample covered court, Barangay Pacita 1, City of San Pedro",
+      "contact": "0900-000-0000 (placeholder)",
+      "capacity": null,
+      "status": "Standby",
+      "facilities": [
+        "Sample facility list — to be verified"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    },
+    {
+      "id": "DEMO-EC-06",
+      "name": "Sample Evacuation Center 6",
+      "lat": 14.24112,
+      "lng": 121.148765,
+      "barangay": "Mamatid",
+      "city": "Cabuyao City",
+      "address": "Sample covered court, Barangay Mamatid, Cabuyao City",
+      "contact": "0900-000-0000 (placeholder)",
+      "capacity": null,
+      "status": "Closed",
+      "facilities": [
+        "Sample facility list — to be verified"
+      ],
+      "remarks": "Fictitious facility for demonstration."
+    }
+  ]
+}

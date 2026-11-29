@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "demo": true,
+    "notice": "DEMO ACCOUNTS ONLY. This file is publicly downloadable on a static website and must never hold real accounts. Use a server-side authentication service in production.",
+    "updated": "2026-11-27T01:30:00+08:00"
+  },
+  "users": [
+    {
+      "id": "demo-001",
+      "username": "demo.admin",
+      "role": "administrator",
+      "roleLabel": "Administrator",
+      "permissions": [
+        "view_dashboard",
+        "manage_data",
+        "manage_users"
+      ],
+      "active": true,
+      "password": {
+        "algorithm": "PBKDF2-SHA256",
+        "iterations": 600000,
+        "salt": "C1kNhgERkhj+lT75MplJmw==",
+        "hash": "EVNNadVg8Pn4YbloY3An3PTeuvUNvbpZRKip38M5TLo="
+      },
+      "profile": {
+        "fullName": "Demo Administrator",
+        "birthday": "",
+        "email": "",
+        "mobile": "",
+        "address": ""
+      }
+    },
+    {
+      "id": "demo-002",
+      "username": "demo.dispatcher",
+      "role": "dispatcher",
+      "roleLabel": "Dispatcher",
+      "permissions": [
+        "view_dashboard",
+        "manage_data"
+      ],
+      "active": true,
+      "password": {
+        "algorithm": "PBKDF2-SHA256",
+        "iterations": 600000,
+        "salt": "1RG5BTX/Sm5lvA5Ztfc4sg==",
+        "hash": "dti1C9SQmVoKgffhg3UXFc896rIYwdblqYAiNvep13Y="
+      },
+      "profile": {
+        "fullName": "Demo Dispatcher",
+        "birthday": "",
+        "email": "",
+        "mobile": "",
+        "address": ""
+      }
+    },
+    {
+      "id": "demo-003",
+      "username": "demo.volunteer",
+      "role": "volunteer",
+      "roleLabel": "Volunteer",
+      "permissions": [
+        "view_dashboard"
+      ],
+      "active": true,
+      "password": {
+        "algorithm": "PBKDF2-SHA256",
+        "iterations": 600000,
+        "salt": "IBcLdgc/+rNMVzWi7NUCBA==",
+        "hash": "5K3bhcbec3CNkycqT2qtgHSdQlWnz06ECoJVIkijzK8="
+      },
+      "profile": {
+        "fullName": "Demo Volunteer",
+        "birthday": "",
+        "email": "",
+        "mobile": "",
+        "address": ""
+      }
+    }
+  ]
+}

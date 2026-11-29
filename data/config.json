@@ -1,0 +1,71 @@
+{
+  "appName": "929 Hazard",
+  "organization": "929 Fire and Rescue Volunteer – Radio Communication Group Incorporated",
+  "mainSiteUrl": "../index.html",
+  "map": {
+    "boundaryUrl": "geojson/monitoring_boundary.geojson",
+    "cartoApiKey": "cb1_545v_1_94b6af31a2500a6c3d7aacd5",
+    "styles": {
+      "dark": {
+        "label": "Dark Map",
+        "layers": [
+          { "url": "https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key={key}", "maxNativeZoom": 20 }
+        ],
+        "attribution": [
+          { "text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright" },
+          { "text": "© CARTO", "url": "https://carto.com/attributions" }
+        ]
+      },
+      "light": {
+        "label": "Light Map",
+        "layers": [
+          { "url": "https://{s}.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key={key}", "maxNativeZoom": 20 }
+        ],
+        "attribution": [
+          { "text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright" },
+          { "text": "© CARTO", "url": "https://carto.com/attributions" }
+        ]
+      },
+      "satellite": {
+        "label": "Satellite Map",
+        "layers": [
+          { "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", "maxNativeZoom": 18 },
+          { "url": "https://{s}.basemaps.cartocdn.com/rastertiles/dark_only_labels/{z}/{x}/{y}{r}.png?key={key}", "maxNativeZoom": 20 }
+        ],
+        "attribution": [
+          { "text": "Powered by Esri | Imagery: Esri, Vantor, Earthstar Geographics, and the GIS User Community", "url": "https://www.esri.com/" },
+          { "text": "Labels © OpenStreetMap contributors, © CARTO", "url": "https://carto.com/attributions" }
+        ]
+      }
+    }
+  },
+  "datasets": {
+    "alerts":      { "url": "data/fire_alerts.json",        "refreshSeconds": 30 },
+    "hazards":     { "url": "data/fire_hazards.json",       "refreshSeconds": 300 },
+    "stations":    { "url": "data/fire_stations.json",      "refreshSeconds": 300 },
+    "barangays":   { "url": "data/barangays.json",          "refreshSeconds": 0 },
+    "evacuation":  { "url": "data/evacuation_centers.json", "refreshSeconds": 120 },
+    "earthquakes": { "url": "data/earthquake-data-sample-link.json", "refreshSeconds": 300 },
+    "hydrants":    { "url": "data/fire_hydrants.json",      "refreshSeconds": 300 }
+  },
+  "auth": {
+    "mode": "demo",
+    "usersUrl": "data/users.json",
+    "apiBaseUrl": "",
+    "sessionHours": 12
+  },
+  "sounds": [
+    { "id": "alert",            "label": "Alert siren",      "file": "assets/sounds/alert.wav" },
+    { "id": "error",            "label": "Warning tone",     "file": "assets/sounds/error.wav" },
+    { "id": "incoming",         "label": "Incoming",         "file": "assets/sounds/incoming.wav" },
+    { "id": "incoming_soft",    "label": "Incoming (soft)",  "file": "assets/sounds/incoming_soft.wav" },
+    { "id": "new_conversation", "label": "New message",      "file": "assets/sounds/new_conversation.wav" },
+    { "id": "chirsp",           "label": "Radio chirp",      "file": "assets/sounds/chirsp.wav" },
+    { "id": "pttup",            "label": "Push-to-talk",     "file": "assets/sounds/pttup.wav" },
+    { "id": "over",             "label": "Over",             "file": "assets/sounds/over.wav" },
+    { "id": "out",              "label": "Out",              "file": "assets/sounds/out.wav" },
+    { "id": "outgoing",         "label": "Outgoing",         "file": "assets/sounds/outgoing.wav" },
+    { "id": "pow",              "label": "Pop",              "file": "assets/sounds/pow.wav" },
+    { "id": "image",            "label": "Notice",           "file": "assets/sounds/image.wav" }
+  ]
+}
