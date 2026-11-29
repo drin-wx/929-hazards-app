@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript. No build step. Leaflet 1.9.4 is included in `ass
 | # | Item | Why |
 |---|------|-----|
 | 1 | Replace the sample data | Alerts, hazard areas, stations, evacuation centers and hydrants are **fictitious**. |
-| 2 | Set the live earthquake link | The bundled file is a saved snapshot, not a feed. |
+| 2 | Deploy the earthquake relay and check it | See "Live earthquake data". |
 | 3 | Replace demo login with a server | Browser-only login protects nothing. |
 | 4 | Restrict the CARTO key | The key is visible to anyone who opens the site. |
 | 5 | Check satellite imagery terms | Satellite tiles come from Esri, not CARTO. |
@@ -21,7 +21,7 @@ Plain HTML, CSS and JavaScript. No build step. Leaflet 1.9.4 is included in `ass
 The app must be served over HTTP (opening `index.html` as a file will not work).
 
     cd 929-hazard
-    python -m http.server 8080
+    python tools/serve.py
 
 Open <http://localhost:8080>. Sign-in needs HTTPS or `localhost`.
 
@@ -58,7 +58,22 @@ listing `localhost` for development. Details: <https://docs.carto.com/faqs/carto
 
 ### Live earthquake data
 
-Set `datasets.earthquakes.url` to your JSON link. It must return the same structure as the sample:
+The source is `http://88.198.37.107:4187/phivolcs/data/earthquake/`. It is an HTTP address, which an HTTPS
+website cannot read directly, so the app reads `/api/earthquake` on your own site and a small relay fetches
+the source.
+
+| Where it runs | What to do |
+|---|---|
+| Your computer | `python tools/serve.py`, then open <http://localhost:8080> (plain `python -m http.server` has no relay) |
+| Vercel, inside the main website | Copy `api/earthquake.js` to `api/earthquake.js` in the **website root** |
+| Vercel, this folder on its own | Nothing extra; `api/earthquake.js` is already in place |
+| Other hosts | A relay in that host's language is needed |
+
+To change the source, edit `SOURCE` in `api/earthquake.js` and `tools/serve.py` (or set the environment
+variable `EARTHQUAKE_SOURCE_URL`). To go back to the saved sample, set `datasets.earthquakes.url` to
+`data/earthquake-data-sample-link.json`.
+
+The source must return the same structure as the sample:
 
     { "metadata": { "generated_at": "..." },
       "data": [ { "id": "2026_1126_164015_B1", "info_no": 1,
@@ -73,8 +88,7 @@ Set `datasets.earthquakes.url` to your JSON link. It must return the same struct
 
 * Dates and times are read as Philippine time.
 * Bulletins for one event (`..._B1`, `..._B2F`) are merged; the highest `info_no` is kept.
-* A link on another domain must allow your site through **CORS**. If it does not, the layer shows a
-  network/CORS error; use a small server-side proxy.
+* A direct link used instead of the relay must be HTTPS and allow your site through **CORS**.
 * The "saved snapshot, not live" label disappears for `http(s)://` links and `api/` paths.
 
 ## Editing the data
@@ -156,6 +170,7 @@ This mode has not been tested against a real server.
     js/settings.js        saved preferences
     js/account.js         sign-in and profile
     js/utils.js           shared helpers and icons
+    api/                  earthquake relay (Vercel)
     data/                 configuration and JSON data
     geojson/              monitoring boundary (as supplied)
     assets/               logo, markers, sounds, font, Leaflet
