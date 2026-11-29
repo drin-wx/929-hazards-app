@@ -284,16 +284,22 @@
     tick.timer = setTimeout(tick, 1000 - (d.getTime() % 1000) + 5);
   }
   /* Corrects a wrong device clock using the web server's Date header. */
+  function setOffset(value, source) {
+    offset = value;
+    $$("[data-clock-sync]").forEach(function (n) { n.textContent = "Asia/Manila · " + source; });
+    tick();
+  }
   function syncClock() {
     var t0 = Date.now();
-    fetch("data/config.json", { method: "HEAD", cache: "no-store" }).then(function (res) {
+    fetch("data/config.json?clock=" + t0, { method: "HEAD", cache: "no-store" }).then(function (res) {
       var t1 = Date.now(), server = Date.parse(res.headers.get("date") || "");
       if (!server || t1 - t0 > 5000) return;
-      server += (Number(res.headers.get("age")) || 0) * 1000 + 500;
-      var diff = server - (t0 + t1) / 2;
-      offset = Math.abs(diff) > 2500 ? diff : 0;
-      $$("[data-clock-sync]").forEach(function (n) { n.textContent = offset ? "Asia/Manila · corrected to server time" : "Asia/Manila · matches server time"; });
-      tick();
+      /* A cached reply (Age header) cannot be trusted as a clock: some hosts send the
+         current Date together with the cache age. Use the device clock then. */
+      if (Number(res.headers.get("age")) > 0) { setOffset(0, "device time"); return; }
+      var diff = server + 500 - (t0 + t1) / 2;
+      if (Math.abs(diff) > 2500) setOffset(diff, "corrected to server time");
+      else setOffset(0, "matches server time");
     }).catch(function () { /* keep the device clock */ });
   }
 
