@@ -85,6 +85,22 @@
         "Radio base (sample)"
       ],
       "remarks": "Sample placeholder facility. Replace with verified information."
+    },
+    {
+      "id": "ST-06",
+      "name": "BFP CABUYAO",
+      "type": "Fire Station",
+      "lat": 14.2713808,
+      "lng": 121.1242905,
+      "barangay": "Sala",
+      "city": "City of Cabuyao",
+      "address": "F.B Bailon Street, Cabuyao City, 4025 Laguna",
+      "contact": "0495021191 or 911",
+      "status": "Operational",
+      "units": [
+        "Available all."
+      ],
+      "remarks": "BFP Fire Station is a local facility operated by the Bureau of Fire Protection (BFP) in the Philippines, serving as a base for firefighters, fire trucks, rescue gear, and fire-safety operations in a city or municipality."
     }
   ]
 }
