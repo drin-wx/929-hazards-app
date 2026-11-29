@@ -6,9 +6,11 @@
   var bus = U.emitter();
 
   var DEFAULTS = {
+    v: 2,
     map: { style: "dark", zoomButtons: true, scaleBar: true, boundary: true, barangayLines: true, labels: true, dimOutside: true, lockToArea: true, animations: true },
-    alerts: { fire: true, earthquake: true, hazard: true, other: true, quakeMinMag: 4, quakeMaxKm: 300 },
-    notify: { enabled: true, browser: false, sound: true, volume: 80, repeatFire: false, sounds: { fire: "alert", earthquake: "error", hazard: "incoming", other: "new_conversation" } },
+    /* Every section is monitored. Earthquakes: any magnitude, any distance (adjustable). */
+    alerts: { fire: true, earthquake: true, hazard: true, stations: true, barangays: true, evacuation: true, hydrants: true, quakeMinMag: 0, quakeMaxKm: 0 },
+    notify: { enabled: true, browser: false, sound: true, volume: 80, repeatFire: false, sounds: { fire: "alert", earthquake: "error", hazard: "incoming", station: "new_conversation", barangay: "new_conversation", evacuation: "new_conversation", hydrant: "new_conversation" } },
     refresh: {}
   };
 
@@ -21,8 +23,18 @@
     });
     return out;
   }
+  /* Carries preferences saved by the earlier version over to the per-section settings. */
+  function migrate(saved) {
+    if (saved.v === 2 || !Object.keys(saved).length) return saved;
+    var a = saved.alerts || (saved.alerts = {}), sounds = (saved.notify || {}).sounds;
+    if (a.other === false) a.stations = a.evacuation = a.hydrants = false;
+    delete a.quakeMinMag; delete a.quakeMaxKm;
+    if (sounds && sounds.other) ["station", "barangay", "evacuation", "hydrant"].forEach(function (k) { if (!sounds[k]) sounds[k] = sounds.other; });
+    saved.v = 2;
+    return saved;
+  }
   function loadSaved() {
-    var saved = U.store.get(KEY, {}) || {};
+    var saved = migrate(U.store.get(KEY, {}) || {});
     var s = merge(DEFAULTS, saved);
     s.refresh = {};
     Object.keys(saved.refresh || {}).forEach(function (k) { if (typeof saved.refresh[k] === "number") s.refresh[k] = saved.refresh[k]; });
@@ -103,12 +115,15 @@
       "</section>" +
 
       '<section class="group"><h3>Alert settings</h3><p class="group__lead">Choose which events create a notification.</p>' +
-      toggle("alerts.fire", "Latest fire alerts", "New alerts, and changes in status or alarm level") +
+      toggle("alerts.fire", "Latest fire alerts", "New, updated and removed records") +
       toggle("alerts.earthquake", "Earthquakes") +
       select("alerts.quakeMinMag", "Minimum magnitude", [[0, "Any"], [2, "2.0 and above"], [3, "3.0 and above"], [4, "4.0 and above"], [5, "5.0 and above"], [6, "6.0 and above"]]) +
       select("alerts.quakeMaxKm", "Maximum distance from the area", [[100, "100 km"], [200, "200 km"], [300, "300 km"], [500, "500 km"], [0, "Anywhere"]]) +
-      toggle("alerts.hazard", "Fire hazard updates", "New hazard areas, and changes in classification or status") +
-      toggle("alerts.other", "Other updates", "Evacuation center, fire station and hydrant status changes") +
+      toggle("alerts.hazard", "Fire hazard map", "New, updated and removed records") +
+      toggle("alerts.stations", "Fire station map", "New, updated and removed records") +
+      toggle("alerts.barangays", "City and Barangay Info", "New, updated and removed records, including contacts") +
+      toggle("alerts.evacuation", "Evacuation center map", "New, updated and removed records") +
+      toggle("alerts.hydrants", "Fire hydrant map", "New, updated and removed records") +
       "</section>" +
 
       '<section class="group"><h3>Notification settings</h3>' +
@@ -117,8 +132,9 @@
       toggle("notify.sound", "Sound alerts") +
       '<div class="row"><label class="row__text" for="volume"><b>Volume</b></label><span class="row__control"><input id="volume" type="range" min="0" max="100" step="5" value="' + current.notify.volume + '" data-set="notify.volume"><output id="volumeOut">' + current.notify.volume + "%</output></span></div>" +
       toggle("notify.repeatFire", "Play fire alert sound three times") +
-      soundRow("fire", "Fire alert sound") + soundRow("earthquake", "Earthquake sound") + soundRow("hazard", "Hazard update sound") + soundRow("other", "Other update sound") +
-      '<div class="actions"><button type="button" class="btn" data-test>Send test notification</button><button type="button" class="btn btn--ghost" data-simulate>Simulate a fire alert (demo)</button></div>' +
+      soundRow("fire", "Fire alert sound") + soundRow("earthquake", "Earthquake sound") + soundRow("hazard", "Fire hazard sound") + soundRow("station", "Fire station sound") +
+      soundRow("barangay", "City and barangay sound") + soundRow("evacuation", "Evacuation center sound") + soundRow("hydrant", "Fire hydrant sound") +
+      '<div class="actions"><button type="button" class="btn" data-test>Send test notification</button></div>' +
       '<p class="note">Notifications work only while this page is open. Background push alerts need a server.</p>' +
       "</section>" +
 
@@ -152,7 +168,7 @@
       }
       set(path, value);
       if (path.indexOf("notify.sounds.") === 0) H.notify.preview(value);
-      if (path === "notify.volume") H.notify.preview(current.notify.sounds.other);
+      if (path === "notify.volume") H.notify.preview(current.notify.sounds.fire);
     });
     body.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
@@ -162,10 +178,6 @@
         else H.map.engine.zoomBy(Number(b.dataset.zoom));
       }
       else if (b.hasAttribute("data-test")) H.notify.test();
-      else if (b.hasAttribute("data-simulate")) {
-        if (!H.data.injectDemoAlert()) H.notify.toast({ title: "Alert data not loaded", body: "Try again after the alert list has loaded.", category: "info" });
-        else if (!current.notify.enabled || !current.alerts.fire) H.notify.toast({ title: "Simulated alert added", body: "Fire notifications are switched off, so no banner or sound was triggered.", category: "info" });
-      }
       else if (b.hasAttribute("data-refresh-all")) H.data.refreshAll().then(function () { H.notify.toast({ title: "Data checked", body: "All sources were requested again.", category: "info" }); });
       else if (b.hasAttribute("data-reset")) {
         var previous = current;

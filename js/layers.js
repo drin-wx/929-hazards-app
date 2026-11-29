@@ -7,7 +7,8 @@
   var PAGE = 60;
 
   /* enabled = layers switched on to stay on the map; off = the open layer, if the user hid it */
-  var state = { active: "alerts", enabled: {}, off: null, selected: null, filters: {}, search: {}, limit: {}, scroll: {} };
+  /* On every opening: Latest Fire Alerts is the open layer; it and City and Barangay Info are switched on. */
+  var state = { active: "alerts", enabled: { alerts: true, barangays: true }, off: null, selected: null, filters: {}, search: {}, limit: {}, scroll: {} };
   var markers = {};     /* layer -> Map(id -> {marker, sig, node}) */
   var shapes = new Map(); /* hazard id -> {path, sig} */
   var els = {};
@@ -41,6 +42,34 @@
     return value === null || value === undefined || value === "" ? "" : "<div class='kv'><dt>" + esc(label) + "</dt><dd>" + esc(value) + "</dd></div>";
   }
   function coords(it) { return it.lat.toFixed(5) + "° N, " + it.lng.toFixed(5) + "° E"; }
+  function hasPoint(it) { return typeof it.lat === "number" && typeof it.lng === "number"; }
+  function brgyName(b) { return /^barangay /i.test(b.name) ? b.name : "Brgy. " + b.name; }
+
+  /* ---------- Emergency contacts (City and Barangay Info) ---------- */
+  function numberLinks(number) {
+    return number.split(/\s*[\/,;]\s*/).filter(Boolean).map(function (n) {
+      var digits = n.replace(/[^\d+]/g, "");
+      return digits.length >= 3 ? '<a class="contacts__call" href="tel:' + esc(digits) + '">' + U.icon("phone") + esc(n) + "</a>" : "<span>" + esc(n) + "</span>";
+    }).join("");
+  }
+  function contactRows(list) {
+    if (!list.length) return '<p class="contacts__empty">No contact entries yet.</p>';
+    return '<ul class="contacts__list">' + list.map(function (c) {
+      return '<li><span class="contacts__who"><small>' + esc(c.category) + "</small>" +
+        (c.name ? "<b>" + esc(c.name) + "</b>" : '<span class="contacts__empty">Name not yet provided</span>') + '</span><span class="contacts__nums">' +
+        (c.number ? numberLinks(c.number) : '<span class="contacts__empty">Number not yet provided</span>') + "</span></li>";
+    }).join("") + "</ul>";
+  }
+  function contacts(b) {
+    if (b.type !== "city") return '<section class="contacts"><h4 class="detail__sub">Emergency contacts · ' + esc(brgyName(b)) + "</h4>" + contactRows(b.contacts) + "</section>";
+    var list = H.data.items("barangays").filter(function (x) { return x.type === "barangay" && x.city === b.city; })
+      .sort(function (a, c) { return a.name.localeCompare(c.name); });
+    return '<section class="contacts"><h4 class="detail__sub">Emergency contacts of all barangays (' + list.length + ")</h4>" +
+      '<div class="contacts__grid">' + list.map(function (x) {
+        return '<section class="contacts__brgy" aria-label="' + esc(brgyName(x)) + '"><h5><button type="button" data-item="' + esc(x.id) + '">' + esc(brgyName(x)) + "</button></h5>" + contactRows(x.contacts) + "</section>";
+      }).join("") + "</div></section>";
+  }
+
   function telLink(contact) {
     var digits = String(contact || "").replace(/[^\d+]/g, "");
     return digits.length >= 7 && !/placeholder|sample/i.test(contact)
@@ -64,10 +93,19 @@
     }).join("") + "</ul>";
   }
 
-  /* ---------- Layer definitions, in priority order ---------- */
+  /* Fire stations, evacuation centers and hydrants share one card and one detail layout. */
+  function facilityCard(icon, title, it, type, meta) {
+    return { badge: '<img src="assets/icons/' + icon + '.svg" alt="">', title: title, sub: it.address || place(it), chips: chip(type, "neutral") + chip(it.status), meta: meta };
+  }
+  function facilityBody(it, extra) {
+    return "<dl>" + row("Status", it.status || "Unknown") + row("Address", it.address) + row("Barangay", it.barangay) +
+      row("City / Municipality", it.city) + extra + row("Coordinates", coords(it)) + row("Remarks", it.remarks) + row("Reference", it.id) + "</dl>";
+  }
+
+  /* ---------- Layer definitions, in display order ---------- */
   var LAYERS = [
     {
-      id: "alerts", name: "Latest Fire Alerts", short: "Alerts", icon: "flame", geo: false, unit: "alert",
+      id: "alerts", name: "Latest Fire Alerts", short: "Alerts", icon: "flame", geo: true, unit: "alert",
       filters: [["all", "All"], ["active", "Active"], ["closed", "Closed"]],
       match: function (a, f) { return f === "all" || (f === "active") === isActiveAlert(a); },
       text: function (a) { return [a.code, a.title, a.location, a.alarmLevel, a.status, a.barangay, a.city].join(" "); },
@@ -76,7 +114,7 @@
           cls: "card--alert tone-" + tone(a.status) + (isActiveAlert(a) ? " is-live" : ""),
           badge: '<span class="code"><small>CODE</small>' + esc(a.code || "—") + "</span>",
           title: a.title, sub: a.location,
-          chips: chip(a.alarmLevel, "level") + chip(a.status) + (a.simulated ? chip("Simulated", "demo") : ""),
+          chips: chip(a.alarmLevel, "level") + chip(a.status) + (hasPoint(a) ? "" : chip("No map location", "warn")),
           meta: U.dateTime(a.when) === "—" ? [a.date, a.time].join(" ") : U.dateTime(a.when)
         };
       },
@@ -85,14 +123,19 @@
           kicker: "Fire alert · Code " + (a.code || "—"), title: a.title,
           chips: chip(a.alarmLevel, "level") + chip(a.status),
           body: "<dl>" + row("Location", a.location) + row("Area", place(a)) + row("Alarm level", a.alarmLevel) +
-            row("Date", a.when ? U.time.dateLong(a.when) : a.date) + row("Time", a.when ? U.time.short(a.when) + " PST" : a.time) +
-            row("Status", a.status) + row("Additional information", a.details) + row("Reference", a.id) + "</dl>",
-          note: "This list has no map coordinates. Confirm the location by radio before dispatch."
+            row("Date", a.when ? U.time.dateLong(a.when) : a.date) + row("Time", a.when ? U.time.short(a.when) + " PHST" : a.time) +
+            row("Status", a.status) + row("Coordinates", hasPoint(a) ? coords(a) : "Not provided") +
+            row("Additional information", a.details) + row("Reference", a.id) + "</dl>",
+          note: "Confirm the location by radio before dispatch."
         };
+      },
+      marker: function (a) {
+        if (!hasPoint(a)) return null;
+        return { icon: "marker-alert", status: tone(a.status), label: ["Fire alert", a.code, a.title, a.status].filter(Boolean).join(" · "), cls: isActiveAlert(a) ? "is-live" : "is-closed" };
       }
     },
     {
-      id: "hazards", name: "Fire Hazard Map", short: "Hazards", icon: "hazard", geo: true, unit: "area",
+      id: "hazards", name: "Fire Hazard Map", short: "Hazards", icon: "hazard", geo: true, unit: "area", source: "929 Database",
       filters: [["all", "All levels"], ["very-high", "Very High"], ["high", "High"], ["moderate", "Moderate"], ["low", "Low"]],
       match: function (h, f) { return f === "all" || h.level === f; },
       sort: function (a, b) { return hazardInfo(b.level).rank - hazardInfo(a.level).rank || a.name.localeCompare(b.name); },
@@ -113,7 +156,7 @@
           body: "<dl>" + row("Classification", hazardInfo(h.level).label) + row("Description", h.description) + row("Risk status", h.status) +
             row("Barangay", h.barangay) + row("City / Municipality", h.city) + row("Centre", coords(h)) +
             row("Approximate extent", wkm.toFixed(2) + " km × " + hkm.toFixed(2) + " km") +
-            row("Date updated", U.formatDate(h.updated)) + row("Remarks", h.remarks) + row("Reference", h.id) + "</dl>"
+            row("Date updated", U.formatDate(h.updated)) + row("Remarks", h.remarks) + row("Reference", h.id) + row("Data Source", "929 Database") + "</dl>"
         };
       }
     },
@@ -122,38 +165,33 @@
       filters: "type",
       text: function (s) { return [s.name, s.type, s.address, s.barangay, s.city, s.status].join(" "); },
       card: function (s) {
-        return { badge: '<img src="assets/icons/marker-station.svg" alt="">', title: s.name, sub: s.address || place(s), chips: chip(s.type, "neutral") + chip(s.status), meta: s.contact };
+        return facilityCard("marker-station", s.name, s, s.type, s.contact || "Contact: not available");
       },
       detail: function (s) {
         return {
-          kicker: s.type, title: s.name, chips: chip(s.status), actions: telLink(s.contact),
-          body: "<dl>" + row("Location", place(s)) + row("Address", s.address) + row("Contact", s.contact || "Not available") +
-            row("Units", s.units.join(", ")) + row("Coordinates", coords(s)) + row("Remarks", s.remarks) + row("Reference", s.id) + "</dl>"
+          kicker: s.type, title: s.name, chips: chip(s.type, "neutral") + chip(s.status), actions: telLink(s.contact),
+          body: facilityBody(s, row("Contact", s.contact || "Not available") + row("Units", s.units.join(", ")))
         };
       },
       marker: function (s) { return { icon: "marker-station", status: tone(s.status), label: s.name }; }
     },
     {
-      id: "barangays", name: "City and Barangay Map", short: "Barangays", icon: "barangay", geo: true, unit: "place",
+      id: "barangays", name: "City and Barangay Info", short: "Barangays", icon: "barangay", geo: true, unit: "place",
       filters: "city",
       sort: function (a, b) { return (a.type === b.type ? 0 : a.type === "city" ? -1 : 1) || a.city.localeCompare(b.city) || a.name.localeCompare(b.name); },
-      text: function (b) { return [b.name, b.city, b.province, b.pcode].join(" "); },
+      text: function (b) { return [b.name, b.city, b.province].join(" "); },
       card: function (b) {
         return {
           badge: '<img src="assets/icons/marker-' + (b.type === "city" ? "city" : "barangay") + '.svg" alt="">',
-          title: b.name, sub: b.type === "city" ? b.province : b.city,
-          chips: chip(b.type === "city" ? "City" : "Barangay", "neutral"),
-          meta: [b.areaSqKm !== null ? b.areaSqKm.toFixed(2) + " km²" : "", b.barangayCount ? b.barangayCount + " barangays" : ""].filter(Boolean).join(" · ")
+          title: b.name, sub: b.type === "city" ? b.province : [b.city, b.province].join(", "),
+          chips: chip(b.type === "city" ? "City" : "Barangay", "neutral")
         };
       },
       detail: function (b) {
         return {
           kicker: b.type === "city" ? "City / Municipality" : "Barangay", title: b.name, chips: chip(b.province, "neutral"),
           body: "<dl>" + row("City / Municipality", b.city) + row("Province", b.province) + row("Region", b.region) +
-            row("Land area", b.areaSqKm !== null ? b.areaSqKm.toFixed(3) + " km²" : "") + row("Barangays in area", b.barangayCount) +
-            row("Marker location", coords(b)) + row("PSGC / P-code", b.pcode) + row("Boundary data dated", b.boundaryDate ? U.formatDate(b.boundaryDate) : "") +
-            row("Address", b.address) + row("Remarks", b.remarks) + "</dl>",
-          note: "From the supplied boundary file. Verify against current official records."
+            row("Location marker (latitude, longitude)", coords(b)) + "</dl>" + contacts(b)
         };
       },
       marker: function (b) { return { icon: b.type === "city" ? "marker-city" : "marker-barangay", label: b.name, text: b.type === "city" ? b.name.replace(/^City of | City$/g, "") : b.name, cls: "mk--" + b.type }; }
@@ -163,24 +201,20 @@
       filters: "status",
       text: function (e) { return [e.name, e.address, e.barangay, e.city, e.status].join(" "); },
       card: function (e) {
-        return {
-          badge: '<img src="assets/icons/marker-evacuation.svg" alt="">', title: e.name, sub: e.address || place(e), chips: chip(e.status),
-          meta: e.capacity === null ? "Capacity: not officially available" : "Capacity: " + e.capacity
-        };
+        return facilityCard("marker-evacuation", e.name, e, "Evacuation Center",
+          (e.contact || "Contact: not available") + " · " + (e.capacity === null ? "Capacity: not officially available" : "Capacity: " + e.capacity));
       },
       detail: function (e) {
         return {
-          kicker: "Evacuation center", title: e.name, chips: chip(e.status), actions: telLink(e.contact),
-          body: "<dl>" + row("Operational status", e.status || "Unknown") + row("Address", e.address) + row("Barangay", e.barangay) +
-            row("City / Municipality", e.city) + row("Contact", e.contact || "Not available") +
-            row("Capacity", e.capacity === null ? "Not officially available" : e.capacity) + row("Facilities", e.facilities.join(", ")) +
-            row("Coordinates", coords(e)) + row("Remarks", e.remarks) + row("Reference", e.id) + "</dl>"
+          kicker: "Evacuation center", title: e.name, chips: chip("Evacuation Center", "neutral") + chip(e.status), actions: telLink(e.contact),
+          body: facilityBody(e, row("Contact", e.contact || "Not available") +
+            row("Capacity", e.capacity === null ? "Not officially available" : e.capacity) + row("Facilities", e.facilities.join(", ")))
         };
       },
       marker: function (e) { return { icon: "marker-evacuation", status: tone(e.status), label: e.name + " — " + e.status }; }
     },
     {
-      id: "earthquakes", name: "Earthquake Map", short: "Quakes", icon: "quake", geo: true, unit: "event",
+      id: "earthquakes", name: "Earthquake Map", short: "Quakes", icon: "quake", geo: true, unit: "event", source: "PHIVOLCS",
       filters: [["200", "Within 200 km"], ["500", "Within 500 km"], ["all", "All Philippines"]], defaultFilter: "200",
       match: function (q, f) { return f === "all" || quakeDistance(q) <= Number(f); },
       text: function (q) { return [q.location, q.origin, q.date, q.magnitude].join(" "); },
@@ -198,13 +232,13 @@
           chips: '<span class="chip chip--mag mag--' + magClass(q.magnitude) + '">Magnitude ' + q.magnitude.toFixed(1) + " " + esc(q.scale) + "</span>",
           body: "<dl>" + row("Magnitude", q.magnitude.toFixed(1) + " " + q.scale) + row("Epicenter", q.location) +
             row("Depth", q.depth === null ? "Not stated" : q.depth + " km") +
-            row("Date", q.when ? U.time.dateLong(q.when) : q.date) + row("Time", q.time + " PST") +
+            row("Date", q.when ? U.time.dateLong(q.when) : q.date) + row("Time", q.time + " PHST") +
             row("Coordinates", q.lat.toFixed(2) + "° N, " + q.lng.toFixed(2) + "° E") +
             row("Distance from area centre", Math.round(quakeDistance(q)) + " km") + row("Origin", q.origin) +
             row("Damage expected", q.damage === null ? "" : q.damage ? "Yes" : "No") +
             row("Aftershocks expected", q.aftershocks === null ? "" : q.aftershocks ? "Yes" : "No") +
             row("Bulletin number", q.infoNo || "") + row("Bulletin issued", q.issued ? U.dateTime(q.issued) : "") +
-            row("Comment", q.comment) + "</dl>" + intensities("Reported intensities", q.reported) + intensities("Instrumental intensities", q.instrumental)
+            row("Comment", q.comment) + row("Data Source", "PHIVOLCS") + "</dl>" + intensities("Reported intensities", q.reported) + intensities("Instrumental intensities", q.instrumental)
         };
       },
       marker: function (q) {
@@ -218,21 +252,20 @@
       filters: "status",
       text: function (h) { return [h.number, h.address, h.barangay, h.city, h.status].join(" "); },
       card: function (h) {
-        return { badge: '<img src="assets/icons/marker-hydrant.svg" alt="">', title: h.number, sub: h.address || place(h), chips: chip(h.status), meta: h.lastInspected ? "Inspected " + U.formatDate(h.lastInspected) : "" };
+        return facilityCard("marker-hydrant", h.number, h, h.type || "Fire Hydrant", h.lastInspected ? "Inspected " + U.formatDate(h.lastInspected) : "Inspection date: not available");
       },
       detail: function (h) {
         return {
-          kicker: "Fire hydrant", title: h.number, chips: chip(h.status),
-          body: "<dl>" + row("Identification number", h.number) + row("Status", h.status || "Unknown") + row("Address", h.address) +
-            row("Barangay", h.barangay) + row("City / Municipality", h.city) + row("Type", h.type) +
-            row("Last inspected", h.lastInspected ? U.formatDate(h.lastInspected) : "") + row("Coordinates", coords(h)) + row("Remarks", h.remarks) + "</dl>"
+          kicker: "Fire hydrant", title: h.number, chips: chip(h.type || "Fire Hydrant", "neutral") + chip(h.status),
+          body: facilityBody(h, row("Identification number", h.number) + row("Type", h.type) +
+            row("Last inspected", h.lastInspected ? U.formatDate(h.lastInspected) : ""))
         };
       },
       marker: function (h) { return { icon: "marker-hydrant", status: tone(h.status), label: "Hydrant " + h.number + " — " + h.status }; }
     }
   ];
   var byId = {};
-  LAYERS.forEach(function (l, i) { l.priority = i + 1; byId[l.id] = l; if (l.geo) markers[l.id] = new Map(); });
+  LAYERS.forEach(function (l, i) { l.order = i + 1; byId[l.id] = l; if (l.geo) markers[l.id] = new Map(); });
 
   /* ---------- State helpers ---------- */
   function save() { U.store.set(STORE, { active: state.active, enabled: state.enabled, filters: state.filters }); }
@@ -260,7 +293,8 @@
   }
 
   /* ---------- Map features ---------- */
-  function zFor(l, extra) { return (8 - l.priority) * 100 + (state.active === l.id ? 1000 : 0) + (extra || 0); }
+  /* Fire alert markers always stay above the other layers. */
+  function zFor(l, extra) { return (8 - l.order) * 100 + (state.active === l.id ? 1000 : 0) + (l.id === "alerts" ? 1500 : 0) + (extra || 0); }
 
   function markerNode(l, item, m) {
     var b = document.createElement("button");
@@ -303,8 +337,9 @@
     } else {
       var store = markers[id], wanted = new Set();
       items.forEach(function (it) {
-        wanted.add(it.id);
         var spec = l.marker(it);
+        if (!spec) return;
+        wanted.add(it.id);
         var sig = it.lat + "," + it.lng + "|" + JSON.stringify(spec);
         var cur = store.get(it.id);
         if (cur && cur.sig === sig) { cur.marker.el.style.zIndex = zFor(l, spec.z); return; }
@@ -318,8 +353,11 @@
       H.map.barangayPaths.forEach(function (path) { path.classList.toggle("is-clickable", show); });
       map.el.classList.toggle("show-barangay-layer", show);
     }
+    H.map.setDataCredits(LAYERS.filter(function (x) { return x.source && visible(x.id); }).map(function (x) { return x.short + " data: " + x.source; }));
     highlight();
   }
+
+  function cityItem(name) { return H.data.items("barangays").find(function (b) { return b.type === "city" && b.city === name; }); }
 
   function highlight() {
     var sel = state.selected;
@@ -328,24 +366,25 @@
       markers[l.id].forEach(function (v, key) {
         var on = !!sel && sel.layer === l.id && sel.id === key;
         v.node.classList.toggle("is-selected", on);
-        v.marker.el.style.zIndex = on ? 3000 : zFor(l, v.z);
+        v.marker.el.style.zIndex = on ? 5000 : zFor(l, v.z);
       });
     });
     shapes.forEach(function (v, key) { v.path.classList.toggle("is-selected", !!sel && sel.layer === "hazards" && sel.id === key); });
     H.map.barangayPaths.forEach(function (path) { path.classList.remove("is-selected"); });
-    if (sel && sel.layer === "barangays") {
-      var it = H.data.find("barangays", sel.id);
-      if (it) {
+    /* The selected barangay or city; otherwise the city chosen in the city filter. */
+    var city = state.active === "barangays" ? filterValue(byId.barangays) : "all";
+    var it = sel && sel.layer === "barangays" ? H.data.find("barangays", sel.id) : city !== "all" ? cityItem(city) : null;
+    if (it) {
         if (it.type === "city") {
           H.map.barangayPaths.forEach(function (path, code) { if (code.indexOf(it.pcode) === 0) path.classList.add("is-selected"); });
         } else if (H.map.barangayPath(it.pcode)) H.map.barangayPath(it.pcode).classList.add("is-selected");
-      }
     }
   }
 
   function focusOnMap(l, item) {
     var map = H.map.engine;
     if (!l.geo || !map) return;
+    if (l.id !== "barangays" && !hasPoint(item)) return;
     if (l.id === "hazards") { map.fitBounds(item.bounds, { maxZoom: 15.5, padding: 50 }); return; }
     if (l.id === "barangays") {
       var f = H.map.boundary(), pts = [];
@@ -362,12 +401,14 @@
   function popup(l, item) {
     var map = H.map.engine;
     map.closePopup(true);
-    if (!l.geo || document.documentElement.dataset.mode !== "desktop") return;
+    if (!l.geo || !hasPoint(item) || document.documentElement.dataset.mode !== "desktop") return;
+    if (item.type === "city" && l.id === "barangays") return; /* a popup would cover the highlighted city */
     var c = l.card(item), node = document.createElement("div");
     node.className = "popup";
     node.innerHTML = '<button type="button" class="popup__close" aria-label="Close popup">' + U.icon("close") + "</button>" +
-      '<p class="popup__kicker">' + esc(l.short) + (H.data.isDemo(l.id) ? " · demo data" : "") + "</p><h3>" + esc(c.title) + "</h3>" +
-      "<p>" + esc(c.sub || "") + '</p><div class="chips">' + c.chips + "</div>";
+      '<p class="popup__kicker">' + esc(l.short) + "</p><h3>" + esc(c.title) + "</h3>" +
+      "<p>" + esc(c.sub || "") + '</p><div class="chips">' + c.chips + "</div>" +
+      (l.source ? '<p class="popup__source">Data Source: ' + esc(l.source) + "</p>" : "");
     node.querySelector(".popup__close").addEventListener("click", function () { map.closePopup(); });
     map.openPopup(item.lat, item.lng, node, l.id === "hazards" ? 4 : l.id === "earthquakes" ? 16 : 40);
   }
@@ -390,7 +431,7 @@
     requestAnimationFrame(function () {
       if (!state.selected || state.selected.id !== itemId) return;
       if (opts.from !== "map" || document.documentElement.dataset.mode !== "desktop") focusOnMap(l, item);
-      else if (l.id !== "hazards") ensureVisible(item);
+      else if (l.id !== "hazards" && hasPoint(item)) ensureVisible(item);
       popup(l, item);
     });
   }
@@ -456,10 +497,9 @@
         return '<li class="layer" data-id="' + l.id + '">' +
           '<button type="button" class="layer__main" data-open="' + l.id + '">' +
           '<span class="layer__icon">' + U.icon(l.icon) + "</span>" +
-          '<span class="layer__text"><span class="layer__name">' + esc(l.name) + '</span><span class="layer__sub">Priority ' + l.priority + (l.geo ? "" : " · list view") + "</span></span>" +
+          '<span class="layer__text"><span class="layer__name">' + esc(l.name) + "</span></span>" +
           '<span class="layer__count"></span></button>' +
-          (l.geo ? '<label class="switch" title="Show on map"><input type="checkbox" data-toggle="' + l.id + '" aria-label="Show ' + esc(l.name) + ' on the map"><span></span></label>'
-            : '<span class="layer__nomap" title="List only — not drawn on the map">LIST</span>') + "</li>";
+          '<label class="switch" title="Show on map"><input type="checkbox" data-toggle="' + l.id + '" aria-label="Show ' + esc(l.name) + ' on the map"><span></span></label></li>';
       }).join("");
       nav.addEventListener("click", function (e) {
         var b = e.target.closest("[data-open]");
@@ -488,7 +528,8 @@
     if (!s) return "";
     if (s.loading && !s.lastSuccess) return '<span class="spin" aria-hidden="true"></span> Loading…';
     var parts = [];
-    if (s.error) parts.push('<span class="txt-bad">' + (s.lastSuccess ? "Update failed — showing earlier data" : "Not loaded") + "</span>");
+    if (s.partial) parts.push('<span class="txt-bad">A file could not be read (' + esc(s.error) + ")</span>");
+    else if (s.error) parts.push('<span class="txt-bad">' + (s.lastSuccess ? "Update failed — showing earlier data" : "Not loaded") + "</span>");
     if (s.lastSuccess) parts.push('Checked <b data-ago="' + s.lastSuccess.getTime() + '">' + U.ago(s.lastSuccess) + "</b>");
     var iv = H.data.interval(l.id);
     parts.push(iv ? "auto every " + (iv >= 60 ? iv / 60 + " min" : iv + " s") : "auto refresh off");
@@ -496,6 +537,7 @@
       var gen = new Date(s.meta.generated_at);
       parts.push('<span class="txt-warn">Saved snapshot, not live · generated ' + esc(U.dateTime(gen)) + "</span>");
     } else if (s.meta && s.meta.updated) parts.push("data dated " + esc(U.formatDate(s.meta.updated)));
+    if (s.meta && s.meta.verified === false) parts.push('<span class="txt-warn">Not yet verified</span>');
     if (s.skipped) parts.push('<span class="txt-warn">' + s.skipped + " invalid entr" + (s.skipped === 1 ? "y" : "ies") + " skipped</span>");
     return parts.join(" · ");
   }
@@ -507,7 +549,8 @@
     els.panel.dataset.layer = l.id;
     els.title.textContent = l.name;
     els.count.textContent = s && s.lastSuccess ? n + " " + l.unit + (n === 1 ? "" : "s") : "";
-    els.demo.hidden = !H.data.isDemo(l.id);
+    els.source.hidden = !l.source;
+    els.source.textContent = l.source ? "Data Source: " + l.source : "";
     els.refresh.classList.toggle("is-spinning", !!(s && s.loading));
     els.status.innerHTML = statusLine(l);
     els.hidden.hidden = !(l.geo && !visible(l.id));
@@ -548,9 +591,8 @@
     if (sel) {
       var d = l.detail(sel);
       setBody('<article class="detail"><div class="detail__bar"><button type="button" class="btn btn--ghost" data-back>' + U.icon("back") + "Back to list</button>" +
-        (l.geo ? '<button type="button" class="btn" data-locate>' + U.icon("map") + "Show on map</button>" : "") + (d.actions || "") + "</div>" +
+        (l.geo && (l.id === "barangays" || hasPoint(sel)) ? '<button type="button" class="btn" data-locate>' + U.icon("map") + "Show on map</button>" : "") + (d.actions || "") + "</div>" +
         '<p class="detail__kicker">' + esc(d.kicker) + "</p><h3>" + esc(d.title) + '</h3><div class="chips">' + d.chips + "</div>" +
-        (H.data.isDemo(l.id) || sel.simulated ? '<p class="note note--demo">Demonstration data — not a real record.</p>' : "") +
         d.body + (d.note ? '<p class="note">' + esc(d.note) + "</p>" : "") + "</article>");
       return;
     }
@@ -580,15 +622,12 @@
   }
 
   function init() {
-    ["panel", "panelIcon", "panelTitle", "panelCount", "panelDemo", "panelRefresh", "panelStatus", "panelHidden", "panelFilters", "panelSearch", "panelFit", "panelBody"].forEach(function (id) {
+    ["panel", "panelIcon", "panelTitle", "panelCount", "panelSource", "panelRefresh", "panelStatus", "panelHidden", "panelFilters", "panelSearch", "panelFit", "panelBody"].forEach(function (id) {
       els[id === "panel" ? "panel" : id.replace(/^panel/, "").toLowerCase()] = document.getElementById(id);
     });
     var saved = U.store.get(STORE, null);
-    if (saved) {
-      if (byId[saved.active]) state.active = saved.active;
-      state.enabled = saved.enabled || state.enabled;
-      state.filters = saved.filters || {};
-    }
+    /* Filters are remembered; the open and switched-on layers start from the defaults. */
+    if (saved) { state.filters = saved.filters || {}; delete state.filters.barangays; }
     buildNav();
 
     els.filters.addEventListener("click", function (e) {
@@ -597,6 +636,11 @@
       state.filters[l.id] = b.dataset.filter; state.limit[l.id] = PAGE; save();
       syncLayer(l.id); renderNav(); renderPanel(); els.body.scrollTop = 0;
       if (l.id === "earthquakes") fitResults();
+      /* Choosing a city highlights its whole area and lists the contacts of all its barangays. */
+      if (l.id === "barangays") {
+        var city = b.dataset.filter === "all" ? null : cityItem(b.dataset.filter);
+        if (city) select("barangays", city.id, { from: "filter" }); else H.map.fitArea(true);
+      }
     });
     els.search.addEventListener("input", U.debounce(function () {
       var l = byId[state.active];

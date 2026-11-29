@@ -1,6 +1,6 @@
 /* 929 Hazard — sign-in and profile.
-   "demo" mode checks PBKDF2 hashes from users.json IN THE BROWSER. That is a demonstration only:
-   it cannot protect data on a static site. "api" mode delegates to a real server (see README). */
+   "local" mode checks PBKDF2 hashes from users.json IN THE BROWSER. On a static website this
+   cannot protect data. "api" mode delegates to a real server (see README). */
 (function () {
   "use strict";
   var H = window.H, U = H.util, esc = U.esc;
@@ -10,7 +10,7 @@
 
   /* The only fields a user may edit. Role and permissions are never written from the browser. */
   var FIELDS = [
-    { id: "username", label: "Username", type: "text", max: 30, auto: "username", required: true },
+    { id: "username", label: "Username", type: "text", max: 60, auto: "username", required: true },
     { id: "fullName", label: "Full name", type: "text", max: 80, auto: "name", required: true },
     { id: "birthday", label: "Birthday", type: "date", auto: "bday" },
     { id: "email", label: "Email", type: "email", max: 100, auto: "email" },
@@ -31,8 +31,8 @@
     return d === 0;
   }
 
-  /* ---------- Demo provider ---------- */
-  var demo = {
+  /* ---------- Local provider (users.json) ---------- */
+  var local = {
     users: function () {
       return H.data.fetchJson(auth.usersUrl).then(function (r) {
         if (!r.json || !Array.isArray(r.json.users)) throw new Error("The account file is not in the expected format.");
@@ -50,9 +50,9 @@
     },
     login: function (username, password) {
       if (!window.crypto || !crypto.subtle) return Promise.reject(new Error("Secure sign-in needs HTTPS (or localhost). Open the app over a secure address."));
-      return demo.users().then(function (users) {
+      return local.users().then(function (users) {
         var name = username.toLowerCase();
-        var user = users.find(function (u) { return demo.view(u).username.toLowerCase() === name; });
+        var user = users.find(function (u) { return local.view(u).username.toLowerCase() === name; });
         var rec = user && user.password ? user.password : users[0] && users[0].password;
         if (!rec) throw new Error("No accounts are configured.");
         /* Always derive, so a wrong username takes as long as a wrong password. */
@@ -60,27 +60,27 @@
           if (!user || user.active === false || !user.password || !equal(bits, b64(user.password.hash))) throw new Error("Incorrect username or password.");
           var expires = Date.now() + (auth.sessionHours || 12) * 3600000;
           U.store.set(SESSION, { id: user.id, expires: expires });
-          return demo.view(user);
+          return local.view(user);
         });
       });
     },
     restore: function () {
       var s = U.store.get(SESSION, null);
       if (!s || !s.id || !(s.expires > Date.now())) { U.store.remove(SESSION); return Promise.resolve(null); }
-      return demo.users().then(function (users) {
+      return local.users().then(function (users) {
         var u = users.find(function (x) { return x.id === s.id && x.active !== false; });
         if (!u) U.store.remove(SESSION);
-        return u ? demo.view(u) : null;
+        return u ? local.view(u) : null;
       });
     },
     save: function (values) {
-      return demo.users().then(function (users) {
+      return local.users().then(function (users) {
         var name = values.username.toLowerCase();
-        if (users.some(function (u) { return u.id !== me.id && (demo.view(u).username.toLowerCase() === name || u.username.toLowerCase() === name); })) throw new Error("That username is already taken.");
+        if (users.some(function (u) { return u.id !== me.id && (local.view(u).username.toLowerCase() === name || u.username.toLowerCase() === name); })) throw new Error("That username is already taken.");
         var edits = {};
         FIELDS.forEach(function (f) { edits[f.id] = values[f.id]; });
         if (!U.store.set(PROFILE + me.id, edits)) throw new Error("This browser is blocking storage, so changes cannot be kept.");
-        return demo.view(users.find(function (u) { return u.id === me.id; }));
+        return local.view(users.find(function (u) { return u.id === me.id; }));
       });
     },
     logout: function () { U.store.remove(SESSION); return Promise.resolve(); }
@@ -114,7 +114,7 @@
     save: function (v) { return call("PUT", "/profile", v).then(fromServer); },
     logout: function () { return call("POST", "/logout").catch(function () {}); }
   };
-  function provider() { return auth.mode === "api" ? api : demo; }
+  function provider() { return auth.mode === "api" ? api : local; }
 
   /* ---------- View ---------- */
   function initials(name) { return (name || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(""); }
@@ -130,16 +130,15 @@
         '<form id="loginForm" novalidate><label>Username<input type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" required></label>' +
         '<label>Password<span class="pw"><input name="password" type="password" autocomplete="current-password" maxlength="200" required><button type="button" data-showpw aria-pressed="false">Show</button></span></label>' +
         '<p class="form-msg" role="alert"></p><button type="submit" class="btn btn--block">Login</button></form>' +
-        (auth.mode !== "api" ? '<p class="note note--demo">Demonstration sign-in with sample accounts. Not secure for real member data.</p>' : "") +
         '<p class="login__dev">Developed by ' + esc(config.organization) + "</p></div>";
       return;
     }
-    body.innerHTML = '<div class="profile"><div class="profile__card"><span class="avatar">' + esc(initials(me.fullName || me.username)) + "</span><div><h3>" + esc(me.fullName || me.username) + "</h3><p>@" + esc(me.username) + '</p><span class="chip chip--level">' + esc(me.roleLabel) + "</span></div>" +
+    body.innerHTML = '<div class="profile"><div class="profile__card"><span class="avatar">' + esc(initials(me.fullName || me.username)) + "</span><div><h3>" + esc(me.fullName || me.username) + "</h3><p>" + esc((me.username.indexOf("@") === -1 ? "@" : "") + me.username) + '</p><span class="chip chip--level">' + esc(me.roleLabel) + "</span></div>" +
       '<button type="button" class="btn btn--ghost" data-logout>' + U.icon("logout") + "Log out</button></div>" +
       '<section class="group"><h3>Personal information</h3><form id="profileForm" novalidate><div class="fields">' + FIELDS.map(function (f) {
         return "<label>" + f.label + '<input name="' + f.id + '" type="' + f.type + '" autocomplete="' + f.auto + '" value="' + esc(me[f.id]) + '"' + (f.max ? ' maxlength="' + f.max + '"' : "") + (f.type === "date" ? ' min="1900-01-01" max="' + today() + '"' : "") + (f.required ? " required" : "") + "></label>";
       }).join("") + '</div><p class="form-msg" role="status"></p><button type="submit" class="btn">Save changes</button></form>' +
-      (auth.mode !== "api" ? '<p class="note">Demo mode: changes are saved in this browser only.</p>' : "") + "</section>" +
+      (auth.mode !== "api" ? '<p class="note">Changes are saved in this browser only.</p>' : "") + "</section>" +
       '<section class="group"><h3>Account access</h3><p class="group__lead">Set by an administrator. You cannot change these here.</p><dl><div class="kv"><dt>Role</dt><dd>' + esc(me.roleLabel) + '</dd></div><div class="kv"><dt>Permissions</dt><dd>' + esc(me.permissions.map(function (p) { return p.replace(/_/g, " "); }).join(", ") || "None") + "</dd></div></dl>" +
       '<div class="actions"><a class="btn btn--ghost" href="#/settings">' + U.icon("settings") + "Alert and notification settings</a></div></section></div>";
   }
@@ -149,7 +148,7 @@
     m.textContent = text; m.classList.toggle("is-ok", !!ok);
   }
   function validate(v) {
-    if (!/^[A-Za-z0-9._-]{3,30}$/.test(v.username)) return "Username must be 3–30 letters, numbers, dots, dashes or underscores.";
+    if (!/^[A-Za-z0-9._+@-]{3,60}$/.test(v.username)) return "Username must be 3–60 letters, numbers, dots, dashes, underscores or @.";
     if (!v.fullName) return "Please enter your full name.";
     if (v.birthday && (v.birthday < "1900-01-01" || v.birthday > today())) return "Please enter a valid birthday.";
     if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return "Please enter a valid email address.";

@@ -33,6 +33,8 @@
       o.alarmLevel = str(r.alarmLevel); o.date = str(r.date); o.time = str(r.time);
       o.details = str(r.details);
       if (!o.title && !o.code) return null;
+      /* An alert without valid coordinates is still listed; it just has no map marker. */
+      if (!point(r, o)) o.lat = o.lng = null;
       o.when = U.parsePH(o.date, o.time);
       o.id = o.id || [o.code, o.title, o.date, o.time].join("|");
       return o;
@@ -70,14 +72,16 @@
       o.id = o.id || o.name + "|" + o.lat + "," + o.lng;
       return o;
     },
+    /* Rows come from the per-city files (see cityRows). */
     barangays: function (r) {
-      var o = point(r, common(r)); if (!o) return null;
+      var o = point(r, {}); if (!o) return null;
       o.name = str(r.name); if (!o.name) return null;
       o.type = r.type === "city" ? "city" : "barangay";
-      o.province = str(r.province); o.region = str(r.region); o.pcode = str(r.pcode);
-      o.areaSqKm = isFinite(num(r.areaSqKm)) ? num(r.areaSqKm) : null;
-      o.barangayCount = r.barangayCount || null; o.boundaryDate = str(r.boundaryDate);
-      o.id = o.id || o.pcode || o.name + "|" + o.city;
+      o.city = str(r.city); o.province = str(r.province); o.region = str(r.region); o.pcode = str(r.pcode);
+      o.contacts = (Array.isArray(r.contacts) ? r.contacts : []).filter(function (c) { return c && typeof c === "object"; }).map(function (c) {
+        return { category: str(c.category) || "Other Barangay Emergency Contacts", name: str(c.name), number: str(c.number) };
+      });
+      o.id = o.pcode || o.name + "|" + o.city;
       return o;
     },
     evacuation: function (r) {
@@ -174,6 +178,38 @@
       .finally(function () { clearTimeout(timer); });
   }
 
+  /* A city file: { meta, city: {...}, barangays: [ {...} ] } -> one row for the city and one per barangay. */
+  function cityRows(json) {
+    var city = json && json.city, rows = json && json.barangays;
+    if (!city || !city.name || !Array.isArray(rows)) throw new Error('Expected "city" and "barangays".');
+    var base = { city: city.name, province: city.province, region: city.region };
+    return [Object.assign({}, base, city, { type: "city", contacts: [] })]
+      .concat(rows.map(function (b) { return Object.assign({}, base, b, { type: "barangay" }); }));
+  }
+
+  /* Reads a dataset made of one file, or of several city files. A file that cannot be read
+     keeps its last good content, so one editing mistake does not empty the whole layer. */
+  function request(s) {
+    if (!s.urls) return fetchJson(s.url);
+    return Promise.all(s.urls.map(function (url) {
+      return fetchJson(url).then(function (res) {
+        s.parts[url] = { rows: cityRows(res.json), meta: res.json.meta || {}, text: res.text };
+        return "";
+      }).catch(function (e) { return url.split("/").pop() + ": " + e.message; });
+    })).then(function (results) {
+      var problem = results.filter(Boolean).join("; ");
+      var have = s.urls.filter(function (u) { return s.parts[u]; });
+      if (!have.length) throw new Error(problem || "No files are configured.");
+      var items = [], metas = [];
+      have.forEach(function (u) { items = items.concat(s.parts[u].rows); metas.push(s.parts[u].meta); });
+      var meta = {
+        verified: metas.every(function (m) { return m.verified !== false; }),
+        updated: metas.map(function (m) { return m.updated || ""; }).sort().pop()
+      };
+      return { json: { items: items, meta: meta }, text: have.map(function (u) { return s.parts[u].text; }).join("\n"), files: have, problem: problem };
+    });
+  }
+
   function intervalFor(key) {
     var override = H.settings ? H.settings.get().refresh[key] : undefined;
     return override === undefined || override === null ? sets[key].defaultInterval : override;
@@ -200,8 +236,13 @@
     if (s.inflight) return s.inflight;
     s.loading = true; s.lastAttempt = new Date();
     bus.emit("status", key);
-    s.inflight = fetchJson(s.url).then(function (res) {
+    s.inflight = request(s).then(function (res) {
       var first = !s.lastSuccess;
+      /* Rows of a city file that is being read for the first time are not "new data". */
+      var late = new Set();
+      if (!first && res.files) res.files.forEach(function (u) {
+        if (s.files.indexOf(u) === -1) s.parts[u].rows.forEach(function (r) { late.add(String(r.pcode)); });
+      });
       if (res.text !== s.text) {
         var out = process(key, res.json);
         var oldMap = s.map, newMap = new Map(), added = [], changed = [], removed = [];
@@ -209,7 +250,7 @@
           var sig = JSON.stringify(it);
           newMap.set(it.id, { item: it, sig: sig });
           var o = oldMap.get(it.id);
-          if (!o) added.push(it);
+          if (!o) { if (!late.has(it.id)) added.push(it); }
           else if (o.sig !== sig) changed.push({ item: it, previous: o.item });
         });
         oldMap.forEach(function (v, id) { if (!newMap.has(id)) removed.push(v.item); });
@@ -223,8 +264,11 @@
       } else {
         s.lastSuccess = new Date(); s.error = null; s.failures = 0; s.loading = false;
       }
+      if (res.files) s.files = res.files;
+      s.partial = !!res.problem;
+      if (res.problem) { s.error = res.problem; console.warn("[929 Hazard] " + key + ": " + res.problem); }
     }).catch(function (err) {
-      s.loading = false; s.failures++;
+      s.loading = false; s.failures++; s.partial = false;
       s.error = navigator.onLine === false ? "You are offline." : (err && err.message) || "Could not load data.";
       if (err instanceof TypeError && navigator.onLine !== false) s.error = "Network or cross-origin (CORS) error while loading this source.";
       console.warn("[929 Hazard] " + key + ": " + s.error);
@@ -242,7 +286,7 @@
       Object.keys(config.datasets).forEach(function (key) {
         if (!normalise[key]) return;
         sets[key] = {
-          url: config.datasets[key].url, defaultInterval: Number(config.datasets[key].refreshSeconds) || 0,
+          url: config.datasets[key].url, urls: config.datasets[key].urls || null, parts: {}, files: [], partial: false, defaultInterval: Number(config.datasets[key].refreshSeconds) || 0,
           items: [], meta: {}, map: new Map(), text: null, error: null, failures: 0,
           lastSuccess: null, lastAttempt: null, lastChange: null, loading: false, skipped: 0, duplicates: 0
         };
@@ -264,30 +308,11 @@
     load: load,
     reschedule: function () { Object.keys(sets).forEach(schedule); },
     refreshAll: function () { return Promise.all(Object.keys(sets).map(load)); },
-    isDemo: function (key) { return !!(sets[key] && sets[key].meta && sets[key].meta.demo); },
     /* A bundled snapshot file (relative URL) with a generation time is not a live feed. */
     isSnapshot: function (key) {
       var s = sets[key];
       return !!(s && s.meta && s.meta.generated_at && !/^(https?:)?\/\//i.test(s.url) && !/^\/?api\//i.test(s.url));
     },
-    fetchJson: fetchJson,
-    /* Used only by the "simulate alert" demo button. Lives in memory until the next file change. */
-    injectDemoAlert: function () {
-      var s = sets.alerts; if (!s || !s.lastSuccess) return null;
-      var now = new Date();
-      var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-        .formatToParts(now).reduce(function (a, p) { a[p.type] = p.value; return a; }, {});
-      var it = normalise.alerts({
-        id: "SIM-" + now.getTime(), code: "1070", title: "Simulated Alarm (TEST ONLY)",
-        location: "Test location — no real incident", alarmLevel: "First Alarm",
-        date: parts.year + "-" + parts.month + "-" + parts.day, time: parts.hour + ":" + parts.minute,
-        status: "Active", details: "Created on this device by the test button in Settings. It disappears when the page is reloaded."
-      });
-      it.simulated = true;
-      s.map.set(it.id, { item: it, sig: JSON.stringify(it) });
-      s.items = [it].concat(s.items);
-      bus.emit("change", { key: "alerts", added: [it], changed: [], removed: [], initial: false });
-      return it;
-    }
+    fetchJson: fetchJson
   };
 })();

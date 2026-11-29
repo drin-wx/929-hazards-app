@@ -1,12 +1,12 @@
 {
   "meta": {
-    "demo": true,
-    "notice": "DEMONSTRATION DATA — fictitious sample entries. Replace with verified information before operational use.",
-    "updated": "2026-11-27T01:30:00+08:00"
+    "verified": false,
+    "updated": "2026-11-27T01:30:00+08:00",
+    "notice": "Contains sample placeholder records. Replace them with verified entries, then set \"verified\" to true."
   },
   "items": [
     {
-      "id": "DEMO-HZ-001",
+      "id": "HZ-001",
       "name": "Dense Residential Cluster (SAMPLE)",
       "level": "very-high",
       "barangay": "Balibago",
@@ -60,7 +60,7 @@
       }
     },
     {
-      "id": "DEMO-HZ-002",
+      "id": "HZ-002",
       "name": "Market and Commercial Strip (SAMPLE)",
       "level": "high",
       "barangay": "Canlalay",
@@ -114,7 +114,7 @@
       }
     },
     {
-      "id": "DEMO-HZ-003",
+      "id": "HZ-003",
       "name": "Warehouse Corridor (SAMPLE)",
       "level": "moderate",
       "barangay": "Pulo",
@@ -168,7 +168,7 @@
       }
     },
     {
-      "id": "DEMO-HZ-004",
+      "id": "HZ-004",
       "name": "Mixed-Use Block (SAMPLE)",
       "level": "high",
       "barangay": "Real",
@@ -222,7 +222,7 @@
       }
     },
     {
-      "id": "DEMO-HZ-005",
+      "id": "HZ-005",
       "name": "Subdivision Interior Roads (SAMPLE)",
       "level": "moderate",
       "barangay": "Pacita 1",
@@ -276,7 +276,7 @@
       }
     },
     {
-      "id": "DEMO-HZ-006",
+      "id": "HZ-006",
       "name": "Open Lot Grassland (SAMPLE)",
       "level": "low",
       "barangay": "Mamatid",

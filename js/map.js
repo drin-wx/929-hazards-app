@@ -4,6 +4,7 @@
   var H = window.H, U = H.util;
   var map, config, boundary = null, barangayPaths = new Map(), nodes = {};
   var tileOk = 0, tileFail = 0;
+  var baseCredits = [], dataCredits = [];
   var bus = U.emitter();
 
   function geometries(geo) {
@@ -117,9 +118,14 @@
     document.getElementById("tileWarning").hidden = true;
     map.el.dataset.style = styles[name] ? name : "dark";
     map.setBasemap(def.layers.map(function (l) { return Object.assign({ key: config.map.cartoApiKey }, l); }));
-    document.getElementById("attribution").innerHTML = (def.attribution || []).map(function (a) {
+    baseCredits = (def.attribution || []).map(function (a) {
       return '<a href="' + U.esc(a.url) + '" target="_blank" rel="noopener">' + U.esc(a.text) + "</a>";
-    }).join(" · ");
+    });
+    renderCredits();
+  }
+  /* Basemap credits plus the data sources of the layers currently on the map. */
+  function renderCredits() {
+    document.getElementById("attribution").innerHTML = baseCredits.concat(dataCredits.map(function (t) { return "<span>" + U.esc(t) + "</span>"; })).join(" · ");
   }
 
   function updateScale() {
@@ -155,8 +161,12 @@
 
       var scaleQueued = false, zoomClass = "";
       map.on("move", function () {
-        var cls = map.z >= 13.4 ? "z-near" : map.z >= 12.1 ? "z-mid" : "z-far";
-        if (cls !== zoomClass) { map.el.classList.remove("z-near", "z-mid", "z-far"); map.el.classList.add(cls); zoomClass = cls; }
+        var cls = map.z >= 13.4 ? "z-near" : map.z >= 12.1 ? "z-mid" : map.z >= 8.5 ? "z-far" : "z-wide";
+        if (cls !== zoomClass) {
+          map.el.classList.remove("z-near", "z-mid", "z-far", "z-wide");
+          map.el.classList.add(cls); if (cls === "z-wide") map.el.classList.add("z-far");
+          zoomClass = cls;
+        }
         if (!scaleQueued) { scaleQueued = true; setTimeout(function () { scaleQueued = false; updateScale(); }, 120); }
       });
       map.on("tile", function (ok) {
@@ -183,6 +193,10 @@
       map.fitBounds(boundary.bounds, { animate: animate !== false, padding: Math.min(map.w, map.h) < 420 ? 14 : 30 });
     },
     updateLimits: updateLimits,
+    setDataCredits: function (list) {
+      if (list.join() === dataCredits.join()) return;
+      dataCredits = list; renderCredits();
+    },
     boundary: function () { return boundary; },
     inArea: function (lat, lng) { return !!boundary && boundary.rings.some(function (r) { return insideRing(lng, lat, r); }); },
     areaCenter: function () {

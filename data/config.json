@@ -1,7 +1,7 @@
 {
   "appName": "929 Hazard",
-  "organization": "929 Fire and Rescue Volunteer – Radio Communication Group Incorporated",
-  "mainSiteUrl": "../index.html",
+  "organization": "929 Fire Rescue Volunteer – Radio Communication Group Inc.",
+  "mainSiteUrl": "https://929fire.org",
   "map": {
     "boundaryUrl": "geojson/monitoring_boundary.geojson",
     "cartoApiKey": "cb1_545v_1_94b6af31a2500a6c3d7aacd5",
@@ -43,13 +43,19 @@
     "alerts":      { "url": "data/fire_alerts.json",        "refreshSeconds": 30 },
     "hazards":     { "url": "data/fire_hazards.json",       "refreshSeconds": 300 },
     "stations":    { "url": "data/fire_stations.json",      "refreshSeconds": 300 },
-    "barangays":   { "url": "data/barangays.json",          "refreshSeconds": 0 },
+    "barangays":   { "urls": [
+                       "data/cities/cabuyao.json",
+                       "data/cities/binan.json",
+                       "data/cities/calamba.json",
+                       "data/cities/san-pedro.json",
+                       "data/cities/santa-rosa.json"
+                     ], "refreshSeconds": 300 },
     "evacuation":  { "url": "data/evacuation_centers.json", "refreshSeconds": 120 },
     "earthquakes": { "url": "/api/earthquake", "refreshSeconds": 300 },
     "hydrants":    { "url": "data/fire_hydrants.json",      "refreshSeconds": 300 }
   },
   "auth": {
-    "mode": "demo",
+    "mode": "local",
     "usersUrl": "data/users.json",
     "apiBaseUrl": "",
     "sessionHours": 12

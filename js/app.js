@@ -35,14 +35,12 @@
     var engine = H.map && H.map.engine;
     if (!engine) return;
     /* Keep the boundary clear of whatever floats over the map. */
-    var banner = $("#alertBanner").hidden ? 0 : $("#alertBanner").offsetHeight + 6;
-    var inset = { top: banner, right: 0, bottom: 0, left: 0 };
+    var inset = { top: 0, right: 0, bottom: 0, left: 0 };
     if (mode === "mobile") {
-      inset.top = 52 + banner;
+      inset.top = 52;
       inset.bottom = Math.min(sheetHeight(sheet), sheetHeight("half"));
     } else if (mode === "landscape") {
       inset.top = 50;
-      inset.bottom = banner;
       inset.right = 48 + (sheet === "peek" ? 34 : $("#panel").offsetWidth);
     }
     engine.inset = inset;
@@ -66,7 +64,7 @@
     panel.setAttribute("data-sheet", sheet);
     setInset();
   }
-  function setSheet(state) { sheet = state; applyPanelSize(); }
+  function setSheet(state) { sheet = state; applyPanelSize(); if (H.layers.active) updateTabs(); }
 
   function initSheet() {
     var panel = $("#panel"), stage = $("#stage"), drag = null, moved = false;
@@ -225,7 +223,7 @@
     updateTabs();
   }
   function updateTabs() {
-    var current = openView || (H.layers.active() === "alerts" ? "alerts" : "map");
+    var current = openView || (H.layers.active() === "alerts" && sheet !== "peek" ? "alerts" : "map");
     $$(".tabbar [data-tab]").forEach(function (n) {
       var on = n.dataset.tab === current;
       n.classList.toggle("is-on", on);
@@ -250,24 +248,9 @@
     $("#offlineNotice").hidden = !offline;
   }
   function updateAlerts() {
-    var banner = $("#alertBanner"), badge = $("#alertBadge");
+    var badge = $("#alertBadge");
     var active = H.data.items("alerts").filter(H.layers.isActiveAlert);
     badge.hidden = !active.length; badge.textContent = active.length;
-    var was = banner.hidden;
-    banner.hidden = !active.length;
-    if (!active.length) { if (!was) reframe(); return; }
-    var a = active[0];
-    banner.dataset.id = a.id;
-    banner.innerHTML = '<i aria-hidden="true"></i><span><b>' + active.length + " active alert" + (active.length > 1 ? "s" : "") +
-      (a.simulated ? " · TEST" : H.data.isDemo("alerts") ? " · SAMPLE" : "") + "</b><small>" +
-      esc([a.code, a.alarmLevel, a.title].filter(Boolean).join(" · ")) + "</small></span>";
-    if (was) reframe();
-  }
-  /* The overlays changed size: update the map padding and re-centre an untouched view. */
-  function reframe() {
-    setInset();
-    var engine = H.map.engine;
-    if (engine && engine.lastFit) engine.fitBounds(engine.lastFit.bounds, Object.assign({}, engine.lastFit.opts, { animate: false }));
   }
 
   /* ---------- Philippine Standard Time ---------- */
@@ -380,17 +363,9 @@
     });
     $("#tabMap").addEventListener("click", function () {
       if (openView) { replaceHash("#/layer/" + H.layers.active()); route(); }
-      /* "Map" leaves the alert list for the map; the last map layer stays selected. */
-      if (H.layers.active() === "alerts") navigate(prefs.lastGeo || "stations");
       if (H.layers.selected()) H.layers.clearSelection();
       setSheet("peek");
       H.map.fitArea(true);
-    });
-    H.layers.on("activate", function (e) {
-      if (H.layers.get(e.id).geo) { prefs.lastGeo = e.id; U.store.set(UI, prefs); }
-    });
-    $("#alertBanner").addEventListener("click", function () {
-      go("#/layer/alerts/" + encodeURIComponent(this.dataset.id));
     });
     $("#styleCycle").addEventListener("click", function () {
       var ids = Object.keys(config.map.styles);

@@ -14,8 +14,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>929 Hazard — Emergency Monitoring Dashboard</title>
-  <meta name="description" content="929 Hazard: emergency monitoring and geographic information by 929 Fire and Rescue Volunteer – Radio Communication Group Incorporated.">
-  <meta name="theme-color" content="#0c0c0e">
+  <meta name="description" content="929 Hazard: emergency monitoring and geographic information by 929 Fire Rescue Volunteer – Radio Communication Group Inc.">
+  <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="929 Hazard">
@@ -27,13 +27,21 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/animations.css">
+  <!-- Black from the first paint, before the stylesheets arrive. -->
+  <style>html, body { background: #000; }</style>
 </head>
 <body>
   <noscript><p class="fatal">929 Hazard needs JavaScript to run.</p></noscript>
 
   <div class="splash" id="splash" role="status">
-    <img src="assets/logo/logo-192.png" alt="" width="96" height="96">
+    <div class="splash__radar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="splash__emblem">
+      <span class="splash__ring" aria-hidden="true"></span>
+      <img src="assets/logo/logo-192.png" alt="" width="112" height="112">
+    </div>
     <p class="splash__title">929 <em>HAZARD</em></p>
+    <p class="splash__org">929 Fire Rescue Volunteer – Radio Communication Group Inc.</p>
+    <div class="splash__bar" aria-hidden="true"><span></span></div>
     <p class="splash__msg" id="splashMsg">Loading monitoring dashboard…</p>
   </div>
 
@@ -44,11 +52,11 @@
         <img src="assets/logo/logo-192.png" alt="929 Fire Rescue Volunteer logo" width="64" height="64">
         <div>
           <h1 class="brand__title">929 <em>HAZARD</em></h1>
-          <p class="brand__by">By 929 Fire and Rescue Volunteer – Radio Communication Group Incorporated</p>
+          <p class="brand__by">929 Fire Rescue Volunteer – Radio Communication Group Inc.</p>
         </div>
       </header>
       <section class="clock" aria-label="Philippine Standard Time">
-        <p class="clock__label">Philippine Standard Time (PST)</p>
+        <p class="clock__label"><abbr title="Philippine Standard Time">PHST</abbr></p>
         <time class="clock__time" data-clock-time>--:--:-- --</time>
         <p class="clock__date" data-clock-date>—</p>
         <p class="clock__sync" data-clock-sync>Asia/Manila · device clock</p>
@@ -76,7 +84,7 @@
           <img src="assets/logo/logo-192.png" alt="929 Fire Rescue Volunteer logo" width="44" height="44">
           <div>
             <p class="topbar__title">929 <em>HAZARD</em></p>
-            <p class="topbar__by">By 929 Fire and Rescue Volunteer – Radio Communication Group Incorporated</p>
+            <p class="topbar__by">929 Fire Rescue Volunteer – Radio Communication Group Inc.</p>
           </div>
         </div>
         <div class="topbar__layer">
@@ -85,7 +93,7 @@
         </div>
         <div class="topbar__tools">
           <div class="topbar__clock" aria-label="Philippine Standard Time">
-            <time data-clock-short>--:--</time><span>PST</span>
+            <time data-clock-short>--:--</time><span>PHST</span>
             <small data-clock-date-short></small>
           </div>
           <div class="conn" id="conn" data-state="loading" role="status">
@@ -110,7 +118,6 @@
 
           <div class="notices">
             <div class="notice notice--bad" id="offlineNotice" role="alert" hidden>You are offline. Showing the last data received.</div>
-            <button type="button" class="notice notice--alert" id="alertBanner" hidden></button>
             <div class="notice notice--warn" id="boundaryWarning" role="alert" hidden>
               <span>The monitoring boundary could not be loaded.</span><button type="button" id="boundaryRetry">Retry</button>
             </div>
@@ -146,7 +153,7 @@
             <span class="panel__icon" id="panelIcon" aria-hidden="true"></span>
             <div class="panel__titles">
               <h2 id="panelTitle">Latest Fire Alerts</h2>
-              <p><span id="panelCount"></span><span class="tag" id="panelDemo" hidden>Sample data</span></p>
+              <p><span id="panelCount"></span><span class="panel__source" id="panelSource" hidden></span></p>
             </div>
             <button type="button" class="icon-btn" id="panelRefresh" aria-label="Refresh this layer" title="Refresh this layer">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.500-4.500L4 8M4 4v4h4M4 13a8 8 0 0 0 14.500 4.500L20 16M20 20v-4h-4"/></svg>

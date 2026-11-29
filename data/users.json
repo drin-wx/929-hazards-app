@@ -1,13 +1,12 @@
 {
   "meta": {
-    "demo": true,
-    "notice": "DEMO ACCOUNTS ONLY. This file is publicly downloadable on a static website and must never hold real accounts. Use a server-side authentication service in production.",
-    "updated": "2026-11-27T01:30:00+08:00"
+    "updated": "2026-11-30T00:00:00+08:00",
+    "notice": "Passwords are stored as salted hashes only. This file is downloadable on a static website; see README before relying on it."
   },
   "users": [
     {
-      "id": "demo-001",
-      "username": "demo.admin",
+      "id": "acct-001",
+      "username": "drin.wx@929fire.org",
       "role": "administrator",
       "roleLabel": "Administrator",
       "permissions": [
@@ -19,46 +18,72 @@
       "password": {
         "algorithm": "PBKDF2-SHA256",
         "iterations": 600000,
-        "salt": "C1kNhgERkhj+lT75MplJmw==",
-        "hash": "EVNNadVg8Pn4YbloY3An3PTeuvUNvbpZRKip38M5TLo="
+        "salt": "0cSV0JVW9JMC5nWkob3OSw==",
+        "hash": "xgTtWQUH5RkLFJn1QRahk28dWHZxWoloaPa4q9YXeZQ="
       },
       "profile": {
-        "fullName": "Demo Administrator",
+        "fullName": "",
         "birthday": "",
-        "email": "",
+        "email": "drin.wx@929fire.org",
         "mobile": "",
         "address": ""
       }
     },
     {
-      "id": "demo-002",
-      "username": "demo.dispatcher",
-      "role": "dispatcher",
-      "roleLabel": "Dispatcher",
+      "id": "acct-002",
+      "username": "alpasan@929fire.org",
+      "role": "administrator",
+      "roleLabel": "Administrator",
       "permissions": [
         "view_dashboard",
-        "manage_data"
+        "manage_data",
+        "manage_users"
       ],
       "active": true,
       "password": {
         "algorithm": "PBKDF2-SHA256",
         "iterations": 600000,
-        "salt": "1RG5BTX/Sm5lvA5Ztfc4sg==",
-        "hash": "dti1C9SQmVoKgffhg3UXFc896rIYwdblqYAiNvep13Y="
+        "salt": "WKslr6nz1EdsBUbHCHPZVw==",
+        "hash": "zPqQN+GfcSX9eJjqCrTr2GYmuprfx+18ognwZhC8+2w="
       },
       "profile": {
-        "fullName": "Demo Dispatcher",
+        "fullName": "",
         "birthday": "",
-        "email": "",
+        "email": "alpasan@929fire.org",
         "mobile": "",
         "address": ""
       }
     },
     {
-      "id": "demo-003",
-      "username": "demo.volunteer",
-      "role": "volunteer",
-      "roleLabel": "Volunteer",
+      "id": "acct-003",
+      "username": "andaluz@929fire.org",
+      "role": "administrator",
+      "roleLabel": "Administrator",
+      "permissions": [
+        "view_dashboard",
+        "manage_data",
+        "manage_users"
+      ],
+      "active": true,
+      "password": {
+        "algorithm": "PBKDF2-SHA256",
+        "iterations": 600000,
+        "salt": "b/hwVR7GROKOPQxto5gTgQ==",
+        "hash": "Q+O+xZzlYej6RlnjzKFrFdE/nn3+iL4JgZwXNgmv5Qo="
+      },
+      "profile": {
+        "fullName": "",
+        "birthday": "",
+        "email": "andaluz@929fire.org",
+        "mobile": "",
+        "address": ""
+      }
+    },
+    {
+      "id": "acct-004",
+      "username": "members@929fire.org",
+      "role": "member",
+      "roleLabel": "Member",
       "permissions": [
         "view_dashboard"
       ],
@@ -66,13 +91,36 @@
       "password": {
         "algorithm": "PBKDF2-SHA256",
         "iterations": 600000,
-        "salt": "IBcLdgc/+rNMVzWi7NUCBA==",
-        "hash": "5K3bhcbec3CNkycqT2qtgHSdQlWnz06ECoJVIkijzK8="
+        "salt": "w6qS7aOR8IvxxK/dwYAt9Q==",
+        "hash": "2lwOgKLZVC4zu6Z7dhoBItxvoqjpelov+l/3QSURb+M="
       },
       "profile": {
-        "fullName": "Demo Volunteer",
+        "fullName": "",
         "birthday": "",
-        "email": "",
+        "email": "members@929fire.org",
+        "mobile": "",
+        "address": ""
+      }
+    },
+    {
+      "id": "acct-005",
+      "username": "officers@929fire.org",
+      "role": "officer",
+      "roleLabel": "Officer",
+      "permissions": [
+        "view_dashboard"
+      ],
+      "active": true,
+      "password": {
+        "algorithm": "PBKDF2-SHA256",
+        "iterations": 600000,
+        "salt": "0GuCVn/idJQL0D2hUjbczQ==",
+        "hash": "ZV9AzigZsF/oCOi0TC8RMDdudayDY7E45UHak8RKxH0="
+      },
+      "profile": {
+        "fullName": "",
+        "birthday": "",
+        "email": "officers@929fire.org",
         "mobile": "",
         "address": ""
       }

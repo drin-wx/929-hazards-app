@@ -1,0 +1,604 @@
+{
+  "meta": {
+    "verified": false,
+    "updated": "2026-11-30T00:00:00+08:00",
+    "howToEdit": "Type the contact name or designation in \"name\" and the phone number in \"number\". Keep the quotes and commas. Do not change \"pcode\"."
+  },
+  "city": { "name": "City of Calamba", "pcode": "PH0403405", "province": "Laguna", "region": "Region IV-A (Calabarzon)", "lat": 14.189859, "lng": 121.113114 },
+  "barangays": [
+    {
+      "name": "Bagong Kalsada", "pcode": "PH0403405001", "lat": 14.173561, "lng": 121.196929,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Banadero", "pcode": "PH0403405002", "lat": 14.219963, "lng": 121.165899,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Banlic", "pcode": "PH0403405003", "lat": 14.226576, "lng": 121.154133,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Barandal", "pcode": "PH0403405004", "lat": 14.190382, "lng": 121.129558,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Barangay 1 (Pob.)", "pcode": "PH0403405038", "lat": 14.205552, "lng": 121.156668,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Barangay 2 (Pob.)", "pcode": "PH0403405039", "lat": 14.212451, "lng": 121.160364,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Barangay 3 (Pob.)", "pcode": "PH0403405040", "lat": 14.208189, "lng": 121.160845,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Barangay 4 (Pob.)", "pcode": "PH0403405041", "lat": 14.214757, "lng": 121.165003,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Barangay 5 (Pob.)", "pcode": "PH0403405042", "lat": 14.208357, "lng": 121.167936,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Barangay 6 (Pob.)", "pcode": "PH0403405043", "lat": 14.212254, "lng": 121.163404,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Barangay 7 (Pob.)", "pcode": "PH0403405044", "lat": 14.208685, "lng": 121.171214,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Batino", "pcode": "PH0403405061", "lat": 14.201356, "lng": 121.132726,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Bubuyan", "pcode": "PH0403405005", "lat": 14.172212, "lng": 121.106867,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Bucal", "pcode": "PH0403405006", "lat": 14.187292, "lng": 121.173358,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Bunggo", "pcode": "PH0403405007", "lat": 14.160899, "lng": 121.080582,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Burol", "pcode": "PH0403405009", "lat": 14.164035, "lng": 121.093772,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Camaligan", "pcode": "PH0403405010", "lat": 14.157809, "lng": 121.149804,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Canlubang", "pcode": "PH0403405011", "lat": 14.196834, "lng": 121.072949,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Halang", "pcode": "PH0403405013", "lat": 14.194575, "lng": 121.16396,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Hornalan", "pcode": "PH0403405014", "lat": 14.16923, "lng": 121.067469,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Kay-Anlog", "pcode": "PH0403405016", "lat": 14.160401, "lng": 121.110279,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "La Mesa", "pcode": "PH0403405018", "lat": 14.184864, "lng": 121.15271,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Laguerta", "pcode": "PH0403405017", "lat": 14.172524, "lng": 121.085306,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Lawa", "pcode": "PH0403405019", "lat": 14.204324, "lng": 121.146024,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Lecheria", "pcode": "PH0403405020", "lat": 14.202726, "lng": 121.171897,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Lingga", "pcode": "PH0403405021", "lat": 14.207816, "lng": 121.18052,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Looc", "pcode": "PH0403405023", "lat": 14.229102, "lng": 121.180556,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Mabato", "pcode": "PH0403405024", "lat": 14.160764, "lng": 121.034317,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Majada Labas", "pcode": "PH0403405062", "lat": 14.191665, "lng": 121.099272,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Makiling", "pcode": "PH0403405026", "lat": 14.152754, "lng": 121.139012,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Mapagong", "pcode": "PH0403405028", "lat": 14.222416, "lng": 121.130831,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Masili", "pcode": "PH0403405029", "lat": 14.18204, "lng": 121.20192,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Maunong", "pcode": "PH0403405031", "lat": 14.168577, "lng": 121.162333,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Mayapa", "pcode": "PH0403405032", "lat": 14.211298, "lng": 121.123879,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Milagrosa (Tulo)", "pcode": "PH0403405057", "lat": 14.173775, "lng": 121.133715,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Paciano Rizal", "pcode": "PH0403405033", "lat": 14.213695, "lng": 121.133615,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Palingon", "pcode": "PH0403405034", "lat": 14.214624, "lng": 121.187836,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Palo-Alto", "pcode": "PH0403405035", "lat": 14.189859, "lng": 121.113114,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Pansol", "pcode": "PH0403405036", "lat": 14.175992, "lng": 121.184638,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Parian", "pcode": "PH0403405037", "lat": 14.214161, "lng": 121.145103,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Prinza", "pcode": "PH0403405045", "lat": 14.196435, "lng": 121.138118,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Punta", "pcode": "PH0403405046", "lat": 14.178749, "lng": 121.120018,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Puting Lupa", "pcode": "PH0403405047", "lat": 14.148566, "lng": 121.166056,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Real", "pcode": "PH0403405049", "lat": 14.199329, "lng": 121.153867,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Saimsim", "pcode": "PH0403405051", "lat": 14.163073, "lng": 121.146013,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Sampiruhan", "pcode": "PH0403405052", "lat": 14.220509, "lng": 121.18383,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "San Cristobal", "pcode": "PH0403405053", "lat": 14.224022, "lng": 121.14162,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "San Jose", "pcode": "PH0403405054", "lat": 14.21322, "lng": 121.17618,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "San Juan", "pcode": "PH0403405055", "lat": 14.216083, "lng": 121.171569,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Sirang Lupa", "pcode": "PH0403405056", "lat": 14.203396, "lng": 121.110004,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Sucol", "pcode": "PH0403405050", "lat": 14.179545, "lng": 121.198683,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Turbina", "pcode": "PH0403405058", "lat": 14.190677, "lng": 121.139397,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Ulango", "pcode": "PH0403405059", "lat": 14.154179, "lng": 121.123792,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    },
+    {
+      "name": "Uwisan", "pcode": "PH0403405060", "lat": 14.234588, "lng": 121.174562,
+      "contacts": [
+        { "category": "Emergency Hotline / 911", "name": "National Emergency Hotline", "number": "911" },
+        { "category": "Barangay Captain", "name": "", "number": "" },
+        { "category": "Barangay Tanod", "name": "", "number": "" },
+        { "category": "Barangay Councilor", "name": "", "number": "" },
+        { "category": "Barangay Emergency Response Team", "name": "", "number": "" },
+        { "category": "Other Barangay Emergency Contacts", "name": "", "number": "" }
+      ]
+    }
+  ]
+}

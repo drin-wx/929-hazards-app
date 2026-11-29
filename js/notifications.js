@@ -5,8 +5,14 @@
   var HISTORY = "929hz.notifications.v1";
   var SEEN = "929hz.seen.v1";
   var config, history = [], audio = {}, swReg = null, unlocked = false, seen = {};
-  var RANK = { fire: 4, earthquake: 3, hazard: 2, other: 1 };
-  var LAYER_ICON = { fire: "flame", earthquake: "quake", hazard: "hazard", other: "bell", info: "info" };
+  var RANK = { fire: 7, earthquake: 6, hazard: 5, evacuation: 4, station: 3, hydrant: 2, barangay: 1 };
+  var LAYER_ICON = { fire: "flame", earthquake: "quake", hazard: "hazard", evacuation: "shelter", station: "station", hydrant: "hydrant", barangay: "barangay", info: "info" };
+  /* Every dashboard section: [alert setting, notification category and sound] */
+  var SECTIONS = {
+    alerts: ["fire", "fire"], earthquakes: ["earthquake", "earthquake"], hazards: ["hazard", "hazard"], stations: ["stations", "station"],
+    barangays: ["barangays", "barangay"], evacuation: ["evacuation", "evacuation"], hydrants: ["hydrants", "hydrant"]
+  };
+  var FIELD = { alarmLevel: "alarm level", level: "classification", lat: "location", lng: "location", lastInspected: "inspection date", polygons: "area outline", bounds: "area outline", units: "units", contacts: "contacts", updated: "date updated" };
 
   /* ---------- Sound ---------- */
   function player(id) {
@@ -99,9 +105,66 @@
   }
 
   /* ---------- Rules ---------- */
+  function changedFields(before, after) {
+    var out = [];
+    Object.keys(Object.assign({}, before, after)).forEach(function (k) {
+      if (k === "when" || JSON.stringify(before[k]) === JSON.stringify(after[k])) return;
+      var label = FIELD[k] || k;
+      if (out.indexOf(label) === -1) out.push(label);
+    });
+    return out;
+  }
+  function recordName(key, x) {
+    if (key === "barangays") return (x.type === "barangay" && !/^barangay /i.test(x.name) ? "Brgy. " + x.name : x.name) + (x.type === "barangay" ? ", " + x.city : "");
+    return x.name || x.number || x.title || x.id;
+  }
+
+  function alertMessages(ev) {
+    var out = [];
+    function body(x) { return [x.title, x.location, x.status].filter(Boolean).join(" · "); }
+    ev.added.forEach(function (x) {
+      out.push({ title: [x.code, x.alarmLevel].filter(Boolean).join(" — ") || "New fire alert", body: body(x), itemId: x.id });
+    });
+    ev.changed.forEach(function (c) {
+      out.push({ title: c.item.status !== c.previous.status ? "Alert update — " + c.item.status : "Fire alert updated", body: body(c.item), itemId: c.item.id });
+    });
+    ev.removed.forEach(function (x) { out.push({ title: "Fire alert removed", body: body(x) }); });
+    return out;
+  }
+
+  function quakeMessages(ev, known, a) {
+    var out = [];
+    function add(q, word) {
+      if (q.magnitude < a.quakeMinMag) return;
+      if (!q.when || Date.now() - q.when.getTime() > 86400000) return; /* ignore old back-fill */
+      var km = H.layers.quakeDistance(q);
+      if (a.quakeMaxKm && km > a.quakeMaxKm) return;
+      out.push({ title: word + " M" + q.magnitude.toFixed(1) + " · PHIVOLCS", body: q.location + " · " + Math.round(km) + " km from area", itemId: q.id });
+    }
+    ev.added.forEach(function (q) { if (!known[q.id]) add(q, "Earthquake"); });
+    /* A revised bulletin counts as an update when what it reports has changed. */
+    ev.changed.forEach(function (c) {
+      var q = c.item, p = c.previous;
+      if (["magnitude", "depth", "lat", "lng", "location"].some(function (k) { return q[k] !== p[k]; })) add(q, "Earthquake update");
+    });
+    return out; /* old events leaving the feed are not news */
+  }
+
+  function recordMessages(key, ev) {
+    var name = H.layers.get(key).name, out = [];
+    ev.added.forEach(function (x) { out.push({ title: name + ": new record", body: recordName(key, x), itemId: x.id }); });
+    ev.changed.forEach(function (c) {
+      var x = c.item, p = c.previous;
+      var what = x.status !== p.status && x.status ? "status: " + x.status : "changed: " + changedFields(p, x).join(", ");
+      out.push({ title: name + " updated", body: recordName(key, x) + " · " + what, itemId: x.id });
+    });
+    ev.removed.forEach(function (x) { out.push({ title: name + ": record removed", body: recordName(key, x) }); });
+    return out;
+  }
+
   function onChange(ev) {
-    var a = H.settings.get().alerts, key = ev.key, out = [];
-    var demo = H.data.isDemo(key) ? "DEMO · " : "";
+    var a = H.settings.get().alerts, key = ev.key, section = SECTIONS[key];
+    if (!section) return;
     /* Earthquakes are also remembered between visits, so a source that drops and re-adds
        an event does not ring twice. */
     var known = seen[key] || {};
@@ -110,42 +173,10 @@
       H.data.items(key).forEach(function (q) { next[q.id] = 1; });
       seen[key] = next; U.store.set(SEEN, seen);
     }
-    if (ev.initial) return;
-
-    if (key === "alerts" && a.fire) {
-      ev.added.forEach(function (x) {
-        if (!H.layers.isActiveAlert(x)) return;
-        out.push({ category: "fire", title: (x.simulated ? "TEST · " : demo) + [x.code, x.alarmLevel].filter(Boolean).join(" — "), body: x.title + " · " + x.location, layer: "alerts", itemId: x.id });
-      });
-      ev.changed.forEach(function (c) {
-        var x = c.item, p = c.previous;
-        if (x.status === p.status && x.alarmLevel === p.alarmLevel) return;
-        out.push({ category: "fire", title: demo + "Alert update — " + x.status, body: x.title + " · " + x.alarmLevel + " · " + x.location, layer: "alerts", itemId: x.id });
-      });
-    }
-    if (key === "earthquakes" && a.earthquake) {
-      ev.added.forEach(function (q) {
-        if (known[q.id] || q.magnitude < a.quakeMinMag) return;
-        if (!q.when || Date.now() - q.when.getTime() > 86400000) return; /* ignore old back-fill */
-        var km = H.layers.quakeDistance(q);
-        if (a.quakeMaxKm && km > a.quakeMaxKm) return;
-        out.push({ category: "earthquake", title: "Earthquake M" + q.magnitude.toFixed(1), body: q.location + " · " + Math.round(km) + " km from area", layer: "earthquakes", itemId: q.id });
-      });
-    }
-    if (key === "hazards" && a.hazard) {
-      ev.added.forEach(function (h) { out.push({ category: "hazard", title: demo + "New fire hazard area", body: h.name, layer: "hazards", itemId: h.id }); });
-      ev.changed.forEach(function (c) {
-        if (c.item.level === c.previous.level && c.item.status === c.previous.status) return;
-        out.push({ category: "hazard", title: demo + "Hazard area updated", body: c.item.name + " · " + c.item.level.replace(/-/g, " ") + " · " + c.item.status, layer: "hazards", itemId: c.item.id });
-      });
-    }
-    if ((key === "evacuation" || key === "stations" || key === "hydrants") && a.other) {
-      ev.changed.forEach(function (c) {
-        if (c.item.status === c.previous.status) return;
-        out.push({ category: "other", title: demo + H.layers.get(key).short + " status changed", body: (c.item.name || c.item.number) + ": " + c.item.status, layer: key, itemId: c.item.id });
-      });
-    }
-    dispatch(out);
+    if (ev.initial || !a[section[0]]) return;
+    var list = key === "alerts" ? alertMessages(ev) : key === "earthquakes" ? quakeMessages(ev, known, a) : recordMessages(key, ev);
+    list.forEach(function (n) { n.category = section[1]; n.layer = key; });
+    dispatch(list);
   }
 
   H.notify = {
@@ -156,7 +187,7 @@
       renderHistory();
       H.data.on("change", onChange);
       ["pointerdown", "keydown"].forEach(function (t) { document.addEventListener(t, unlock, { capture: true }); });
-      document.getElementById("soundHint").addEventListener("click", function () { play(H.settings.get().notify.sounds.other); });
+      document.getElementById("soundHint").addEventListener("click", function () { play(H.settings.get().notify.sounds.fire); });
       document.getElementById("notifList").addEventListener("click", function (e) {
         var b = e.target.closest("[data-n]"); if (!b) return;
         var n = history[Number(b.dataset.n)];

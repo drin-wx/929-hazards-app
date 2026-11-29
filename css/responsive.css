@@ -11,7 +11,6 @@
   html[data-mode="desktop"] .brand img { width: 52px; height: 52px; }
   html[data-mode="desktop"] .brand__title { font-size: 1.2rem; }
   html[data-mode="desktop"] .conn small { display: none; }
-  html[data-mode="desktop"] .layer__sub { display: none; }
 }
 @media (max-height: 800px) {
   html[data-mode="desktop"] .brand { padding-block: 10px; }
@@ -20,7 +19,6 @@
   html[data-mode="desktop"] .clock__time { font-size: 1.4rem; }
   html[data-mode="desktop"] .layer__main { min-height: 40px; padding-block: 2px; }
   html[data-mode="desktop"] .layer__icon { width: 30px; height: 30px; }
-  html[data-mode="desktop"] .layer__sub { display: none; }
   html[data-mode="desktop"] .side__foot { padding-block: 8px; }
 }
 @media (max-height: 660px) {
@@ -47,7 +45,7 @@ html:not([data-mode="desktop"]) .topbar__clock time { font-size: .82rem; font-we
 html:not([data-mode="desktop"]) .topbar__clock span { order: 3; color: var(--red); font-size: .52rem; font-weight: 800; letter-spacing: .1em; }
 html:not([data-mode="desktop"]) .topbar__clock small { color: var(--muted); font-size: .56rem; }
 html:not([data-mode="desktop"]) .topbar__clock span { display: none; }
-html:not([data-mode="desktop"]) .topbar__clock small::after { content: " · PST"; color: var(--red); font-weight: 800; }
+html:not([data-mode="desktop"]) .topbar__clock small::after { content: " · PHST"; color: var(--red); font-weight: 800; }
 html:not([data-mode="desktop"]) .conn { position: relative; display: block; width: 12px; padding: 0; border: 0; }
 html:not([data-mode="desktop"]) .conn i { display: block; }
 html:not([data-mode="desktop"]) .conn span, html:not([data-mode="desktop"]) .conn small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -84,7 +82,6 @@ html:not([data-mode="desktop"]) .switch input:checked + span::after { transform:
 html:not([data-mode="desktop"]) input, html:not([data-mode="desktop"]) select { font-size: 16px; }
 
 /* ---------- Phones and portrait tablets ---------- */
-html:not([data-mode="desktop"]) .notice--alert { padding-block: 5px; }
 
 @media (max-height: 400px) {
   html[data-mode="landscape"] .mapctl { flex-direction: row; }
@@ -132,6 +129,7 @@ html[data-mode="mobile"] .stage[data-sheet="full"] .notices { visibility: hidden
   html[data-mode="mobile"] .topbar__title { font-size: 1rem; }
   html[data-mode="mobile"] .topbar__by { font-size: .48rem; }
   html[data-mode="mobile"] .topbar__clock small { display: none; }
+  html[data-mode="mobile"] .topbar__clock span { display: block; }
   html[data-mode="mobile"] .topbar .icon-btn { width: 36px; height: 36px; }
 }
 

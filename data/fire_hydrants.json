@@ -1,12 +1,12 @@
 {
   "meta": {
-    "demo": true,
-    "notice": "DEMONSTRATION DATA — fictitious sample entries. Replace with verified information before operational use.",
-    "updated": "2026-11-27T01:30:00+08:00"
+    "verified": false,
+    "updated": "2026-11-27T01:30:00+08:00",
+    "notice": "Contains sample placeholder records. Replace them with verified entries, then set \"verified\" to true."
   },
   "items": [
     {
-      "id": "DEMO-HY-001",
+      "id": "HY-001",
       "number": "HY-SAMPLE-001",
       "lat": 14.282609,
       "lng": 121.096691,
@@ -16,10 +16,10 @@
       "status": "Operational",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-002",
+      "id": "HY-002",
       "number": "HY-SAMPLE-002",
       "lat": 14.281909,
       "lng": 121.091591,
@@ -29,10 +29,10 @@
       "status": "Operational",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-003",
+      "id": "HY-003",
       "number": "HY-SAMPLE-003",
       "lat": 14.344465,
       "lng": 121.076452,
@@ -42,10 +42,10 @@
       "status": "Operational",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-004",
+      "id": "HY-004",
       "number": "HY-SAMPLE-004",
       "lat": 14.340765,
       "lng": 121.072152,
@@ -55,10 +55,10 @@
       "status": "Needs Repair",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-005",
+      "id": "HY-005",
       "number": "HY-SAMPLE-005",
       "lat": 14.241325,
       "lng": 121.135707,
@@ -68,10 +68,10 @@
       "status": "Operational",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-006",
+      "id": "HY-006",
       "number": "HY-SAMPLE-006",
       "lat": 14.201629,
       "lng": 121.155767,
@@ -81,10 +81,10 @@
       "status": "Out of Service",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-007",
+      "id": "HY-007",
       "number": "HY-SAMPLE-007",
       "lat": 14.198129,
       "lng": 121.150367,
@@ -94,10 +94,10 @@
       "status": "Operational",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-008",
+      "id": "HY-008",
       "number": "HY-SAMPLE-008",
       "lat": 14.344466,
       "lng": 121.056684,
@@ -107,10 +107,10 @@
       "status": "Unverified",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-009",
+      "id": "HY-009",
       "number": "HY-SAMPLE-009",
       "lat": 14.316575,
       "lng": 121.100055,
@@ -120,10 +120,10 @@
       "status": "Operational",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-010",
+      "id": "HY-010",
       "number": "HY-SAMPLE-010",
       "lat": 14.215861,
       "lng": 121.143003,
@@ -133,10 +133,10 @@
       "status": "Operational",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-011",
+      "id": "HY-011",
       "number": "HY-SAMPLE-011",
       "lat": 14.331431,
       "lng": 121.092837,
@@ -146,10 +146,10 @@
       "status": "Operational",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     },
     {
-      "id": "DEMO-HY-012",
+      "id": "HY-012",
       "number": "HY-SAMPLE-012",
       "lat": 14.282465,
       "lng": 121.114908,
@@ -159,7 +159,7 @@
       "status": "Needs Repair",
       "type": "Pillar (sample)",
       "lastInspected": "2026-11-15",
-      "remarks": "Fictitious hydrant for demonstration."
+      "remarks": "Sample placeholder hydrant. Replace with verified information."
     }
   ]
 }

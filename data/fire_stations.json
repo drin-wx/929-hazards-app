@@ -1,12 +1,12 @@
 {
   "meta": {
-    "demo": true,
-    "notice": "DEMONSTRATION DATA — fictitious sample entries. Replace with verified information before operational use.",
-    "updated": "2026-11-27T01:30:00+08:00"
+    "verified": false,
+    "updated": "2026-11-27T01:30:00+08:00",
+    "notice": "Contains sample placeholder records. Replace them with verified entries, then set \"verified\" to true."
   },
   "items": [
     {
-      "id": "DEMO-ST-01",
+      "id": "ST-01",
       "name": "Sample Fire Station Alpha",
       "type": "Fire Station",
       "lat": 14.320775,
@@ -20,10 +20,10 @@
         "Engine (sample)",
         "Rescue unit (sample)"
       ],
-      "remarks": "Fictitious facility for demonstration."
+      "remarks": "Sample placeholder facility. Replace with verified information."
     },
     {
-      "id": "DEMO-ST-02",
+      "id": "ST-02",
       "name": "Sample Fire Station Bravo",
       "type": "Fire Station",
       "lat": 14.335531,
@@ -36,10 +36,10 @@
       "units": [
         "Engine (sample)"
       ],
-      "remarks": "Fictitious facility for demonstration."
+      "remarks": "Sample placeholder facility. Replace with verified information."
     },
     {
-      "id": "DEMO-ST-03",
+      "id": "ST-03",
       "name": "Sample Fire Sub-Station Charlie",
       "type": "Sub-Station",
       "lat": 14.216361,
@@ -52,10 +52,10 @@
       "units": [
         "Tanker (sample)"
       ],
-      "remarks": "Fictitious facility for demonstration."
+      "remarks": "Sample placeholder facility. Replace with verified information."
     },
     {
-      "id": "DEMO-ST-04",
+      "id": "ST-04",
       "name": "Sample Volunteer Brigade Delta",
       "type": "Volunteer Brigade",
       "lat": 14.246525,
@@ -68,10 +68,10 @@
       "units": [
         "Penetrator (sample)"
       ],
-      "remarks": "Fictitious facility for demonstration."
+      "remarks": "Sample placeholder facility. Replace with verified information."
     },
     {
-      "id": "DEMO-ST-05",
+      "id": "ST-05",
       "name": "Sample Command Post Echo",
       "type": "Command Post",
       "lat": 14.363335,
@@ -84,7 +84,7 @@
       "units": [
         "Radio base (sample)"
       ],
-      "remarks": "Fictitious facility for demonstration."
+      "remarks": "Sample placeholder facility. Replace with verified information."
     }
   ]
 }

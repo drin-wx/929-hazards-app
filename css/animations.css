@@ -25,7 +25,6 @@ html[data-mode="mobile"] .drawer { animation-name: hz-slide-up; }
 .hz-tile { transition: opacity .2s; }
 .mk--quake.is-recent::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--mag); border-radius: 50%; animation: hz-ring 1.8s ease-out infinite; pointer-events: none; }
 .card--alert.is-live.tone-bad .code { animation: hz-pulse 1.6s ease-out infinite; }
-.notice--alert i { animation: hz-pulse 1.6s ease-out infinite; }
 
 .spin { display: inline-block; width: 10px; height: 10px; border: 2px solid var(--line-2); border-top-color: var(--red); border-radius: 50%; animation: hz-spin .8s linear infinite; }
 .is-spinning .ico { animation: hz-spin .8s linear infinite; }
@@ -42,3 +41,14 @@ html[data-mode="mobile"] .mapfoot { transition: bottom .28s cubic-bezier(.22, .8
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Loading screen: transform and opacity only, so it stays light on phones. */
+.splash__ring { animation: hz-spin 1.4s linear infinite; }
+.splash__radar i { animation: hz-radar 3s ease-out infinite; }
+.splash__radar i:nth-child(2) { animation-delay: 1s; }
+.splash__radar i:nth-child(3) { animation-delay: 2s; }
+.splash__bar span { animation: hz-load 1.3s ease-in-out infinite; }
+.splash.is-done *, .splash.is-error * { animation: none !important; }
+@keyframes hz-radar { 0% { transform: scale(.25); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes hz-load { 0% { transform: translateX(-110%); } 100% { transform: translateX(270%); } }
+
