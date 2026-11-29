@@ -45,7 +45,7 @@
     "stations":    { "url": "data/fire_stations.json",      "refreshSeconds": 300 },
     "barangays":   { "url": "data/barangays.json",          "refreshSeconds": 0 },
     "evacuation":  { "url": "data/evacuation_centers.json", "refreshSeconds": 120 },
-    "earthquakes": { "url": "http://88.198.37.107:4187/phivolcs/data/earthquake", "refreshSeconds": 300 },
+    "earthquakes": { "url": "data/earthquake.js", "refreshSeconds": 300 },
     "hydrants":    { "url": "data/fire_hydrants.json",      "refreshSeconds": 300 }
   },
   "auth": {
