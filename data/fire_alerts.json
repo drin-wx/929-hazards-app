@@ -56,6 +56,19 @@
       "time": "20:15",
       "status": "Active",
       "details": "Sample entry: fire contained to the ground floor. Demonstration only — no real incident."
+    },
+    {
+      "id": "DEMO-FA-0004",
+      "code": "10-70",
+      "title": "Commercial Structure Fire (SAMPLE)",
+      "location": "Sample Commercial Strip, Barangay Sala, City of Cabuyao",
+      "barangay": "Sala",
+      "city": "City of Cabuyao",
+      "alarmLevel": "Firts Alarm",
+      "date": "2026-11-29",
+      "time": "21:15",
+      "status": "Fire Out",
+      "details": "Sample entry: fire contained to the ground floor. Demonstration only — no real incident."
     }
   ]
 }
