@@ -1,7 +1,7 @@
 {
   "meta": {
     "verified": true,
-    "updated": "2026-11-30T05:24:00+08:00",
+    "updated": "2026-12-01T09:23:00+08:00",
     "notice": "Contains sample test records with approximate sample coordinates. Replace them with real incidents, or use an empty list: \"items\": []"
   },
   "items": [
@@ -19,6 +19,21 @@
       "time": "05:32",
       "status": "Closed",
       "details": "False Alarm."
+    },
+    {
+      "id": "FA-0002",
+      "code": "10-70",
+      "title": "Grass Fire",
+      "location": "Manila South Road, Barangay Sala Rd, City of Cabuyao, 4026 Laguna",
+      "barangay": "Sala",
+      "city": "City of Cabuyao",
+      "lat": 14.2590441,
+      "lng": 121.1198873,
+      "alarmLevel": "For Verification",
+      "date": "2026-12-01",
+      "time": "09:18",
+      "status": "Active",
+      "details": "Reported by a resident. Firefighters dispatched to verify the situation."
     }
   ]
 }
